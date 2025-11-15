@@ -4,6 +4,7 @@
  */
 package VIsta;
 
+import Interfaz.frmLogin;
 /**
  *
  * @author aleja
@@ -15,6 +16,10 @@ public class Main {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+        var log = new frmLogin();
+        log.setLocationRelativeTo(null);
+        log.setVisible(true);
+        
     }
     
 }
