@@ -4,7 +4,7 @@
  */
 package VIsta;
 
-import Interfaz.frmLogin;
+
 /**
  *
  * @author aleja
