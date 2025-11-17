@@ -7,7 +7,6 @@ package Controlador;
 import Modelo.Usuario;
 import Datos.GestorArchivos;
 import Datos.Encriptacion;
-import Datos.ValidadorDatos;
 import java.util.Date;
 
 /**

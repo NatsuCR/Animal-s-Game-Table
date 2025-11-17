@@ -22,97 +22,63 @@ public class frmLogin extends javax.swing.JFrame {
      */
     public frmLogin() {
         initComponents();
-        configurarEventos();
-        
-        this.setLocationRelativeTo(null); // Centrar en pantalla
+
+
+        this.setLocationRelativeTo(null); 
         this.setResizable(false);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-    
-    private void configurarEventos() {
-        // Evento del botón Iniciar Sesión
-        btnIniciarSesion.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                iniciarSesion();
-            }
-        });
-        
-        // Evento del menú Registrarse
-        mniRegistrarse.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                abrirRegistro();
-            }
-        });
-        
-        // Evento del menú Salir
-        mnuSalir.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                salir();
-            }
-        });
-        
-        // Enter en el campo de contraseña inicia sesión
-        jPasswordField1.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                iniciarSesion();
-            }
-        });
     }
 
     private void iniciarSesion() {
         // 1. Obtener datos de los campos
         String cedulaStr = jTextField1.getText().trim();
         String contraseña = new String(jPasswordField1.getPassword());
-        
+
         // 2. Validar que no estén vacíos
         if (cedulaStr.isEmpty() || contraseña.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                "Por favor ingrese su cédula y contraseña",
-                "Campos Incompletos",
-                JOptionPane.WARNING_MESSAGE);
+                    "Por favor ingrese su cédula y contraseña",
+                    "Campos Incompletos",
+                    JOptionPane.WARNING_MESSAGE);
             return;
         }
-        
+
         // 3. Intentar autenticar
         Usuario usuario = UsuarioControlador.autenticar(cedulaStr, contraseña);
-        
+
         // 4. Verificar resultado
         if (usuario != null) {
             // Login exitoso
-            
+
             // Guardar usuario en sesión
             SesionUsuario.getInstance().setUsuarioActual(usuario);
-            
+
             // Mostrar mensaje de bienvenida
             JOptionPane.showMessageDialog(this,
-                "¡Bienvenido " + usuario.getNombre() + "!",
-                "Login Exitoso",
-                JOptionPane.INFORMATION_MESSAGE);
-            
+                    "¡Bienvenido " + usuario.getNombre() + "!",
+                    "Login Exitoso",
+                    JOptionPane.INFORMATION_MESSAGE);
+
             // Abrir ventana del menú principal
             abrirMenuPrincipal();
-            
+
             // Cerrar ventana de login
             this.dispose();
-            
+
         } else {
             // Login fallido
             JOptionPane.showMessageDialog(this,
-                "Cédula o contraseña incorrectas\n" +
-                "Por favor verifique sus datos",
-                "Error de Autenticación",
-                JOptionPane.ERROR_MESSAGE);
-            
+                    "Cédula o contraseña incorrectas\n"
+                    + "Por favor verifique sus datos",
+                    "Error de Autenticación",
+                    JOptionPane.ERROR_MESSAGE);
+
             // Limpiar campos
             jPasswordField1.setText("");
             jTextField1.requestFocus();
         }
     }
-    
+
     /**
      * Abre la ventana de registro (JDialog modal)
      */
@@ -121,42 +87,38 @@ public class frmLogin extends javax.swing.JFrame {
         dialogRegistro.setVisible(true);
         // Cuando se cierra el dialog, el control vuelve aquí automáticamente
     }
-    
+
     /**
      * Abre el menú principal de la aplicación
      */
     private void abrirMenuPrincipal() {
-        // TODO: Crear y abrir frmMenuPrincipal
-        // Por ahora solo mostrar mensaje
         JOptionPane.showMessageDialog(this,
-            "Menú principal en construcción...\n" +
-            "Usuario: " + SesionUsuario.getInstance().getNombreActual(),
-            "Info",
-            JOptionPane.INFORMATION_MESSAGE);
-        
-        // Cuando tengas frmMenuPrincipal:
-        /*
+                "Menú principal en construcción...\n"
+                + "Usuario: " + SesionUsuario.getInstance().getNombreActual(),
+                "Info",
+                JOptionPane.INFORMATION_MESSAGE);
+
         frmMenuPrincipal menu = new frmMenuPrincipal();
         menu.setVisible(true);
         this.dispose();
-        */
+
     }
-    
+
     /**
      * Cierra la aplicación
      */
     private void salir() {
         int opcion = JOptionPane.showConfirmDialog(this,
-            "¿Está seguro que desea salir?",
-            "Confirmar Salida",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE);
-        
+                "¿Está seguro que desea salir?",
+                "Confirmar Salida",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
         if (opcion == JOptionPane.YES_OPTION) {
             System.exit(0);
         }
     }
-    
+
     /**
      * Limpia los campos del formulario
      */
@@ -164,6 +126,7 @@ public class frmLogin extends javax.swing.JFrame {
         jTextField1.setText("");
         jPasswordField1.setText("");
     }
+
     /**
      * This method is called from within the constructor to initialize the form. WARNING: Do NOT modify this code. The content of this method is always regenerated by the Form Editor.
      */
@@ -188,6 +151,12 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel1.setText("Cedula");
 
         jLabel3.setText("Contraseña");
+
+        jPasswordField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jPasswordField1ActionPerformed(evt);
+            }
+        });
 
         btnIniciarSesion.setText("Iniciar Sesion");
         btnIniciarSesion.addActionListener(new java.awt.event.ActionListener() {
@@ -280,28 +249,25 @@ public class frmLogin extends javax.swing.JFrame {
 
     private void mnuSalirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuSalirMouseClicked
         // TODO add your handling code here:
-        System.exit(0);
+        salir();
     }//GEN-LAST:event_mnuSalirMouseClicked
 
     private void mniRegistrarseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniRegistrarseActionPerformed
         // TODO add your handling code here:
-        var registro = new frmRegistro(this, true);
-        registro.setLocationRelativeTo(null);
-        registro.setVisible(true);
-
+        abrirRegistro();
 
     }//GEN-LAST:event_mniRegistrarseActionPerformed
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         // TODO add your handling code here:
-        var p = new frmMenuPrincipal();
-
-        p.setVisible(true);
-
-        p.setLocationRelativeTo(null);
-        this.dispose();
+        iniciarSesion();
 
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
+
+    private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
+        // TODO add your handling code here:
+        iniciarSesion();
+    }//GEN-LAST:event_jPasswordField1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

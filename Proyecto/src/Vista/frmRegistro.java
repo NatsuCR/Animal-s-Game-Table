@@ -5,7 +5,7 @@
 package Vista;
 
 import Controlador.UsuarioControlador;
-import Datos.ValidadorDatos;
+import Controlador.ValidadorDatos;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -24,31 +24,17 @@ public class frmRegistro extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         configurarVentana();
-        configurarEventos();
     }
 
     private void configurarVentana() {
         this.setTitle("Registro de Usuario");
-        this.setLocationRelativeTo(null); // Centrar en pantalla
+        this.setLocationRelativeTo(null);
         this.setResizable(false);
         
-        // Agrupar los radio buttons de género
-        btgGenero.add(rbnHombre);
-        btgGenero.add(rbnMujer);
+//        btgGenero.add(rbnHombre);
+//        btgGenero.add(rbnMujer);
     }
     
-    /**
-     * Configurar eventos de los componentes
-     */
-    private void configurarEventos() {
-        // Evento del botón Guardar
-        btnGuardar.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                registrarUsuario();
-            }
-        });
-    }
     
     private void registrarUsuario() {
         // 1. Obtener datos de los campos
@@ -137,6 +123,7 @@ public class frmRegistro extends javax.swing.JDialog {
             
             // Cerrar el dialog y volver al login
             this.dispose();
+            
             
         } else {
             // Mostrar mensaje de error
@@ -353,8 +340,7 @@ public class frmRegistro extends javax.swing.JDialog {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-
-        this.dispose();
+        registrarUsuario();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     /**
