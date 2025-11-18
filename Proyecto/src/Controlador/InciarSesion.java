@@ -22,7 +22,7 @@ public class InciarSesion {
     /*Se hizo esta clase para que no se vea tanto codigo en frmLogin*/
     public void abrirMenuPrincipal(JFrame loginWindow) {
         JOptionPane.showMessageDialog(null,
-                "Menú principal en construcción"
+                "Menú principal en construcción "
                 + "Usuario: " + SesionUsuario.getInstance().getNombreActual(),
                 "Info",
                 JOptionPane.INFORMATION_MESSAGE);

@@ -226,12 +226,21 @@ public class frmLogin extends javax.swing.JFrame {
 
     private void btnIniciarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarSesionActionPerformed
         // TODO add your handling code here:
-        sesion.iniciarSesion(txtCedula, txtContraseña, this);
+        try {
+            sesion.iniciarSesion(txtCedula, txtContraseña, this);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error innesperado");
+        }
+
     }//GEN-LAST:event_btnIniciarSesionActionPerformed
 
     private void txtContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtContraseñaActionPerformed
         // TODO add your handling code here:
-        sesion.iniciarSesion(txtCedula, txtContraseña, this);
+        try {
+            sesion.iniciarSesion(txtCedula, txtContraseña, this);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error innesperado");
+        }
     }//GEN-LAST:event_txtContraseñaActionPerformed
 
 
