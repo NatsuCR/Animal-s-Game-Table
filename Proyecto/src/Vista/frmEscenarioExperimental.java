@@ -20,25 +20,38 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         cmbTerceraEspecie.setVisible(false);
         lblTerceraEspecie.setVisible(false);
         cmbMutaciones.setVisible(false);
-        lblMutarEspecie.setVisible(false);
-        lblExperimentosDisponibles.setVisible(false);
+        lblMutacionesDisponibles.setVisible(false);
+
         // Cuando selecciona "No"
-        rbtNo.addActionListener(e -> {
+        rbtNoTerceraEspecie.addActionListener(e -> {
             cmbTerceraEspecie.setVisible(false);
             lblTerceraEspecie.setVisible(false);
-            cmbMutaciones.setVisible(false);
-            lblMutarEspecie.setVisible(false);
-            lblExperimentosDisponibles.setVisible(false);
+
         });
 
 // Cuando selecciona "Sí"
-        rbtSi.addActionListener(e -> {
+        rbtSiTerceraEspecie.addActionListener(e -> {
             cmbTerceraEspecie.setVisible(true);
             lblTerceraEspecie.setVisible(true);
-            cmbMutaciones.setVisible(true);
-            lblMutarEspecie.setVisible(true);
-            lblExperimentosDisponibles.setVisible(true);
+
         });
+
+        
+                
+        rbtSiMutar.addActionListener(e -> {
+            cmbMutaciones.setVisible(true);
+            lblMutacionesDisponibles.setVisible(true);
+        });
+        
+        
+        rbtNoMutar.addActionListener(e -> {
+            cmbMutaciones.setVisible(false);
+            lblMutacionesDisponibles.setVisible(false);
+        });
+        
+
+
+
     }
 
     /**
@@ -50,7 +63,8 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        rbgExperimentos = new javax.swing.ButtonGroup();
+        rbgTerceraEspecie = new javax.swing.ButtonGroup();
+        rbgMutacion = new javax.swing.ButtonGroup();
         pnlPrincipal = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -60,14 +74,16 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         jLabel3 = new javax.swing.JLabel();
         txtTurnos = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        rbtSi = new javax.swing.JRadioButton();
-        rbtNo = new javax.swing.JRadioButton();
+        rbtSiTerceraEspecie = new javax.swing.JRadioButton();
+        rbtNoTerceraEspecie = new javax.swing.JRadioButton();
         cmbTerceraEspecie = new javax.swing.JComboBox<>();
         lblTerceraEspecie = new javax.swing.JLabel();
         cmbMutaciones = new javax.swing.JComboBox<>();
-        lblMutarEspecie = new javax.swing.JLabel();
+        lblMutacionesDisponibles = new javax.swing.JLabel();
         btnConfirmar = new javax.swing.JButton();
-        lblExperimentosDisponibles = new javax.swing.JLabel();
+        lblAgregarMutacion = new javax.swing.JLabel();
+        rbtSiMutar = new javax.swing.JRadioButton();
+        rbtNoMutar = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -79,16 +95,16 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(239, 239, 239)
+                .addGap(269, 269, 269)
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(27, 27, 27)
                 .addComponent(jLabel1)
-                .addContainerGap(32, Short.MAX_VALUE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         cmbEcosistemas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Equilibrado", "Depredadores Dominantes", "Presas Dominantes" }));
@@ -97,13 +113,13 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
 
         jLabel3.setText("Turnos:");
 
-        jLabel4.setText("Quieres implementar un escenario experimentado?");
+        jLabel4.setText("Quieres agregar una tercera especie?");
 
-        rbgExperimentos.add(rbtSi);
-        rbtSi.setText("Si");
+        rbgTerceraEspecie.add(rbtSiTerceraEspecie);
+        rbtSiTerceraEspecie.setText("Si");
 
-        rbgExperimentos.add(rbtNo);
-        rbtNo.setText("No");
+        rbgTerceraEspecie.add(rbtNoTerceraEspecie);
+        rbtNoTerceraEspecie.setText("No");
 
         cmbTerceraEspecie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -111,7 +127,7 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
 
         cmbMutaciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        lblMutarEspecie.setText("Mutar especie");
+        lblMutacionesDisponibles.setText("Mutaciones Disponibles");
 
         btnConfirmar.setText("Confirmar");
         btnConfirmar.addActionListener(new java.awt.event.ActionListener() {
@@ -120,7 +136,13 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
             }
         });
 
-        lblExperimentosDisponibles.setText("Experimentos disponibles");
+        lblAgregarMutacion.setText("Quieres agregar una especie mutada?");
+
+        rbgMutacion.add(rbtSiMutar);
+        rbtSiMutar.setText("Si");
+
+        rbgMutacion.add(rbtNoMutar);
+        rbtNoMutar.setText("No");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -142,27 +164,26 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
                             .addComponent(txtTurnos, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(rbtSi)
-                                .addGap(18, 18, 18)
-                                .addComponent(rbtNo))
+                            .addComponent(lblTerceraEspecie)
                             .addComponent(jLabel4)
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(cmbTerceraEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblTerceraEspecie))
-                                .addGap(28, 28, 28)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblMutarEspecie)
-                                    .addComponent(cmbMutaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(rbtSiTerceraEspecie)
+                                .addGap(18, 18, 18)
+                                .addComponent(rbtNoTerceraEspecie))
+                            .addComponent(cmbTerceraEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbMutaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblAgregarMutacion)
+                            .addComponent(lblMutacionesDisponibles)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(rbtSiMutar)
+                                .addGap(18, 18, 18)
+                                .addComponent(rbtNoMutar))))
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(329, 329, 329)
+                        .addGap(313, 313, 313)
                         .addComponent(btnConfirmar)))
-                .addContainerGap(60, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(lblExperimentosDisponibles)
-                .addGap(172, 172, 172))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -170,11 +191,15 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
                 .addGap(16, 16, 16)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(lblAgregarMutacion))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(rbtSi)
-                            .addComponent(rbtNo)))
+                            .addComponent(rbtSiTerceraEspecie)
+                            .addComponent(rbtNoTerceraEspecie)
+                            .addComponent(rbtSiMutar)
+                            .addComponent(rbtNoMutar)))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
@@ -183,34 +208,36 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(cmbEcosistemas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtTurnos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
-                .addComponent(lblExperimentosDisponibles)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblTerceraEspecie)
-                    .addComponent(lblMutarEspecie))
+                    .addComponent(lblMutacionesDisponibles)
+                    .addComponent(lblTerceraEspecie))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbTerceraEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbMutaciones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(47, 47, 47)
+                .addGap(79, 79, 79)
                 .addComponent(btnConfirmar)
-                .addGap(21, 21, 21))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
         pnlPrincipal.setLayout(pnlPrincipalLayout);
         pnlPrincipalLayout.setHorizontalGroup(
             pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         pnlPrincipalLayout.setVerticalGroup(
             pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlPrincipalLayout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -221,7 +248,7 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -244,13 +271,16 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JLabel lblExperimentosDisponibles;
-    private javax.swing.JLabel lblMutarEspecie;
+    private javax.swing.JLabel lblAgregarMutacion;
+    private javax.swing.JLabel lblMutacionesDisponibles;
     private javax.swing.JLabel lblTerceraEspecie;
     private javax.swing.JPanel pnlPrincipal;
-    private javax.swing.ButtonGroup rbgExperimentos;
-    private javax.swing.JRadioButton rbtNo;
-    private javax.swing.JRadioButton rbtSi;
+    private javax.swing.ButtonGroup rbgMutacion;
+    private javax.swing.ButtonGroup rbgTerceraEspecie;
+    private javax.swing.JRadioButton rbtNoMutar;
+    private javax.swing.JRadioButton rbtNoTerceraEspecie;
+    private javax.swing.JRadioButton rbtSiMutar;
+    private javax.swing.JRadioButton rbtSiTerceraEspecie;
     private javax.swing.JTextField txtTurnos;
     // End of variables declaration//GEN-END:variables
 }
