@@ -2,7 +2,7 @@ package Vista;
 
 import Modelo.SesionUsuario;
 import javax.swing.JOptionPane;
-
+import CargarMapa.PintarMapa;
 /**
  *
  * @author aleja
@@ -12,11 +12,21 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     /**
      * Creates new form MenuPrincipalFrame
      */
+    
+    private PintarMapa pintarMapa;
+    
     public frmMenuPrincipal() {
 
         initComponents();
         // Cargar nombre del usuario directamente
         lblUsuario.setText(SesionUsuario.getInstance().getNombreActual());
+        /*
+        pintarMapa lo que hace es inicializar una matriz de ejemplo en el menu principal
+        Recuerde que el juego empieza y debe hacer un reset de escenario, de mapa para poner los iconos y para guardar el archivo txt
+        */
+        pintarMapa = new PintarMapa();
+        pintarMapa.inicializarMatriz(pnlEcosistema);
+       
     }
 
     /**

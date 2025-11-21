@@ -29,28 +29,24 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
 
         });
 
-// Cuando selecciona "Sí"
+        // Cuando selecciona "Sí"
         rbtSiTerceraEspecie.addActionListener(e -> {
             cmbTerceraEspecie.setVisible(true);
             lblTerceraEspecie.setVisible(true);
 
         });
 
-        
-                
+        // Cuando selecciona "Sí"
         rbtSiMutar.addActionListener(e -> {
             cmbMutaciones.setVisible(true);
             lblMutacionesDisponibles.setVisible(true);
         });
-        
-        
+
+        // Cuando selecciona "No"
         rbtNoMutar.addActionListener(e -> {
             cmbMutaciones.setVisible(false);
             lblMutacionesDisponibles.setVisible(false);
         });
-        
-
-
 
     }
 
