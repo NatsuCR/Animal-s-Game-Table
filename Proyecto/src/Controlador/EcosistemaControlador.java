@@ -40,9 +40,6 @@ public class EcosistemaControlador {
         // Guardar estado inicial (turno 0)
         GestorEcosistema.guardarEstadoActual(ecosistema);
         
-        // Guardar configuración en archivo
-        GestorArchivos.guardarEcosistema(configuracion);
-        
         return ecosistema;
     }
     

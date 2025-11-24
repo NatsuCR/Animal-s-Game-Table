@@ -1,1 +1,1 @@
-15|12|5|10|Equilibrado|ambas
+Equilibrado_20251124_015823###Equilibrado - 24/11/2025 01:58 (P:15, D:12, TE:0, Turnos:50)###15|12|0|50|Equilibrado|ninguna

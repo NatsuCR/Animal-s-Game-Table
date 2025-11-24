@@ -4,7 +4,10 @@ import Modelo.SesionUsuario;
 import javax.swing.JOptionPane;
 import CargarMapa.PintarMapa;
 import Controlador.EcosistemaControlador;
+import Datos.GestorArchivos;
+import Modelo.ConfiguracionEscenario;
 import Modelo.Ecosistema;
+import java.util.Map;
 import javax.swing.Timer;
 
 /**
@@ -35,6 +38,8 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pintarMapa.inicializarMatriz(pnlEcosistema);
         configurarEstadoInicial();
         configurarTimer();
+        cargarListaEcosistemas();
+        btnCargarEcosistema.setEnabled(false);
     }
 
     /**
@@ -59,10 +64,11 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         btnVerReporte = new javax.swing.JButton();
         btnIniciarSimulacion = new javax.swing.JButton();
+        cmbEcosistemasGuardados = new javax.swing.JComboBox<>();
+        btnCargarEcosistema = new javax.swing.JButton();
         mnbMenu = new javax.swing.JMenuBar();
         mnuOpciones = new javax.swing.JMenu();
         mniEscenarioExperimental = new javax.swing.JMenuItem();
-        mniCrearEcosistemas = new javax.swing.JMenuItem();
         mniReiniciarSimulacion = new javax.swing.JMenuItem();
         mnuCerrarSesio = new javax.swing.JMenu();
         mnuSalir = new javax.swing.JMenu();
@@ -115,11 +121,12 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                 .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblInfoCarroneros, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblInfoPresas, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel1)
-                        .addComponent(lblUsuario)
-                        .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(lblInfoTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblInfoTurno, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(lblUsuario)
+                            .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(73, 73, 73))
         );
 
@@ -178,30 +185,55 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
             }
         });
 
+        cmbEcosistemasGuardados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbEcosistemasGuardados.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbEcosistemasGuardadosActionPerformed(evt);
+            }
+        });
+
+        btnCargarEcosistema.setText("Cargar Ecosistema");
+        btnCargarEcosistema.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCargarEcosistemaActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout pnlOpcionesJuegoLayout = new javax.swing.GroupLayout(pnlOpcionesJuego);
         pnlOpcionesJuego.setLayout(pnlOpcionesJuegoLayout);
         pnlOpcionesJuegoLayout.setHorizontalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addContainerGap(41, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(40, 40, 40))
-            .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnPausar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnReanudar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnVerReporte, javax.swing.GroupLayout.DEFAULT_SIZE, 124, Short.MAX_VALUE)))
+                        .addComponent(btnVerReporte, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addComponent(btnCargarEcosistema)))
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
+                .addContainerGap(42, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(39, 39, 39))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(62, 62, 62))
         );
         pnlOpcionesJuegoLayout.setVerticalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addGap(40, 40, 40)
+                .addContainerGap()
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 210, Short.MAX_VALUE)
+                .addGap(33, 33, 33)
+                .addComponent(btnCargarEcosistema)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 154, Short.MAX_VALUE)
                 .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnPausar)
@@ -243,21 +275,13 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         mnuOpciones.setForeground(new java.awt.Color(255, 255, 255));
         mnuOpciones.setText("Opciones de juego");
 
-        mniEscenarioExperimental.setText("Cargar Ecosistema");
+        mniEscenarioExperimental.setText("Crear Ecosistema");
         mniEscenarioExperimental.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 mniEscenarioExperimentalActionPerformed(evt);
             }
         });
         mnuOpciones.add(mniEscenarioExperimental);
-
-        mniCrearEcosistemas.setText("Crear ecosistemas");
-        mniCrearEcosistemas.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                mniCrearEcosistemasActionPerformed(evt);
-            }
-        });
-        mnuOpciones.add(mniCrearEcosistemas);
 
         mniReiniciarSimulacion.setText("Reiniciar Simulacion");
         mniReiniciarSimulacion.addActionListener(new java.awt.event.ActionListener() {
@@ -303,16 +327,143 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void salir() {
-        int opcion = JOptionPane.showConfirmDialog(this,
-                "¿Está seguro que desea salir?",
-                "Confirmar Salida",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
-
-        if (opcion == JOptionPane.YES_OPTION) {
-            System.exit(0);
+public void setControlador(EcosistemaControlador controlador, boolean esNuevoEcosistema) {
+    this.controlador = controlador;
+    
+    if (controlador != null && controlador.getEcosistema() != null) {
+        // Actualizar matriz visual
+        pintarMapa.actualizarMatriz(controlador.getEcosistema());
+        
+        // Actualizar información
+        actualizarPanelInformacion();
+        
+        // Habilitar SOLO el botón Iniciar
+        btnIniciarSimulacion.setEnabled(true);
+        btnPausar.setEnabled(false);
+        btnReanudar.setEnabled(false);
+        
+        // Solo refrescar lista si es un ecosistema NUEVO (no si se está cargando)
+        if (esNuevoEcosistema) {
+            refrescarListaEcosistemas();
         }
+        
+        // Mensaje
+        String accion = esNuevoEcosistema ? "creado" : "cargado";
+        JOptionPane.showMessageDialog(this,
+            "Ecosistema " + accion + ".\n" +
+            "Presione 'Iniciar' cuando esté listo para comenzar la simulación.",
+            "Listo para Simular",
+            JOptionPane.INFORMATION_MESSAGE);
+    }
+}
+
+/**
+ * Versión simplificada que asume que es un ecosistema nuevo
+ * Para mantener compatibilidad con código existente
+ */
+public void setControlador(EcosistemaControlador controlador) {
+    setControlador(controlador, true);
+    
+}
+
+// ===== MÉTODO cargarListaEcosistemas() CORREGIDO =====
+
+/**
+ * Carga la lista de ecosistemas guardados en el combo (SOLO NOMBRES)
+ */
+private void cargarListaEcosistemas() {
+    cmbEcosistemasGuardados.removeAllItems();
+    
+    Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
+    
+    if (ecosistemas.isEmpty()) {
+        cmbEcosistemasGuardados.addItem("(No hay ecosistemas guardados)");
+        cmbEcosistemasGuardados.setEnabled(false);
+        btnCargarEcosistema.setEnabled(false);
+    } else {
+        cmbEcosistemasGuardados.setEnabled(true);
+        cmbEcosistemasGuardados.addItem("-- Seleccione un ecosistema --");
+        
+        // Agregar solo los NOMBRES de los ecosistemas
+        for (Map.Entry<String, String> entry : ecosistemas.entrySet()) {
+            cmbEcosistemasGuardados.addItem(entry.getValue()); // Solo el nombre
+        }
+        
+        // Listener para habilitar botón Cargar
+        cmbEcosistemasGuardados.addActionListener(e -> {
+            int index = cmbEcosistemasGuardados.getSelectedIndex();
+            btnCargarEcosistema.setEnabled(index > 0);
+        });
+    }
+}
+
+    private void cargarEcosistemaSeleccionado() {
+        int index = cmbEcosistemasGuardados.getSelectedIndex();
+
+        if (index <= 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Debe seleccionar un ecosistema válido.",
+                    "Selección requerida",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Pausar simulación actual si existe
+        if (simulacionActiva) {
+            int confirmacion = JOptionPane.showConfirmDialog(this,
+                    "Hay una simulación en curso.\n¿Desea detenerla y cargar otro ecosistema?",
+                    "Simulación Activa",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE);
+
+            if (confirmacion != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            pausarSimulacion();
+        }
+
+            Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
+    String nombreArchivo = (String) ecosistemas.keySet().toArray()[index - 1];
+    
+    System.out.println("📂 Cargando ecosistema: " + nombreArchivo);
+    
+    // Cargar configuración
+    ConfiguracionEscenario config = GestorArchivos.cargarEcosistema(nombreArchivo);
+    
+    if (config == null) {
+        JOptionPane.showMessageDialog(this,
+            "Error al cargar el ecosistema.\n" +
+            "Es posible que el archivo esté corrupto o haya sido eliminado.",
+            "Error",
+            JOptionPane.ERROR_MESSAGE);
+        cargarListaEcosistemas(); // Refrescar lista
+        return;
+    }
+    
+    // Crear nuevo controlador con la configuración cargada
+    EcosistemaControlador nuevoControlador = new EcosistemaControlador();
+    
+    try {
+        // Crear ecosistema (pero NO guardarlo de nuevo)
+        nuevoControlador.crearEcosistema(config);
+        
+        System.out.println("✅ Ecosistema cargado exitosamente (sin duplicar)");
+        
+        // Establecer controlador con false = NO es nuevo, NO actualizar lista
+        setControlador(nuevoControlador, false);
+        
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+            "Error al crear el ecosistema: " + e.getMessage(),
+            "Error",
+            JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace();
+    }
+    }
+
+    public void refrescarListaEcosistemas() {
+        cargarListaEcosistemas();
     }
 
     private void configurarEstadoInicial() {
@@ -340,45 +491,22 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     /**
      * Establece el controlador del ecosistema y prepara la simulación
      */
-    public void setControlador(EcosistemaControlador controlador) {
-        this.controlador = controlador;
 
-        if (controlador != null && controlador.getEcosistema() != null) {
-            // Actualizar matriz visual
-            pintarMapa.actualizarMatriz(controlador.getEcosistema());
-
-            // Actualizar información
-            actualizarPanelInformacion();
-
-            // Habilitar SOLO el botón Iniciar (NO iniciar automáticamente)
-            btnIniciarSimulacion.setEnabled(true);  // ⬅️ CAMBIADO
-            btnPausar.setEnabled(false);
-            btnReanudar.setEnabled(false);
-
-            // NO iniciar automáticamente - ELIMINADO: iniciarSimulacion();
-            // Mostrar mensaje
-            JOptionPane.showMessageDialog(this,
-                    "Ecosistema cargado.\n"
-                    + "Presione 'Iniciar' cuando esté listo para comenzar la simulación.",
-                    "Listo para Simular",
-                    JOptionPane.INFORMATION_MESSAGE);
-        }
-    }
 
     /**
      * Inicia la simulación automática
      */
     private void iniciarSimulacion() {
-    if (controlador != null && !simulacionActiva) {
-        simulacionActiva = true;
-        timerSimulacion.start();
-        
-        // Actualizar estado de botones
-        btnIniciarSimulacion.setEnabled(false);  // ⬅️ NUEVO
-        btnPausar.setEnabled(true);
-        btnReanudar.setEnabled(false);
+        if (controlador != null && !simulacionActiva) {
+            simulacionActiva = true;
+            timerSimulacion.start();
+
+            // Actualizar estado de botones
+            btnIniciarSimulacion.setEnabled(false);  // ⬅️ NUEVO
+            btnPausar.setEnabled(true);
+            btnReanudar.setEnabled(false);
+        }
     }
-}
 
     /**
      * Pausa la simulación
@@ -552,15 +680,6 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         salirr();
     }//GEN-LAST:event_mnuSalirMouseClicked
 
-    private void mniCrearEcosistemasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCrearEcosistemasActionPerformed
-        // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this,
-                "Funcionalidad de crear ecosistemas personalizados\n"
-                + "próximamente disponible.",
-                "En Desarrollo",
-                JOptionPane.INFORMATION_MESSAGE);
-    }//GEN-LAST:event_mniCrearEcosistemasActionPerformed
-
     private void mniEscenarioExperimentalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEscenarioExperimentalActionPerformed
         // TODO add your handling code here:
         frmEscenarioExperimental e = new frmEscenarioExperimental(this, true);
@@ -612,15 +731,26 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnIniciarSimulacionActionPerformed
 
+    private void cmbEcosistemasGuardadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbEcosistemasGuardadosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbEcosistemasGuardadosActionPerformed
+
+    private void btnCargarEcosistemaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarEcosistemaActionPerformed
+        // TODO add your handling code here:
+        cargarEcosistemaSeleccionado();
+    }//GEN-LAST:event_btnCargarEcosistemaActionPerformed
+
     /**
      * @param args the command line arguments
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCargarEcosistema;
     private javax.swing.JButton btnIniciarSimulacion;
     private javax.swing.JButton btnPausar;
     private javax.swing.JButton btnReanudar;
     private javax.swing.JButton btnVerReporte;
+    private javax.swing.JComboBox<String> cmbEcosistemasGuardados;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel lblInfoCarroneros;
@@ -629,7 +759,6 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel lblInfoTurno;
     private javax.swing.JLabel lblUsuario;
     private javax.swing.JMenuBar mnbMenu;
-    private javax.swing.JMenuItem mniCrearEcosistemas;
     private javax.swing.JMenuItem mniEscenarioExperimental;
     private javax.swing.JMenuItem mniReiniciarSimulacion;
     private javax.swing.JMenu mnuCerrarSesio;

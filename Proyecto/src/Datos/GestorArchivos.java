@@ -8,8 +8,15 @@ import Modelo.Usuario;
 import Modelo.EstadoTurno;
 import Modelo.ConfiguracionEscenario;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  *
@@ -23,6 +30,7 @@ public class GestorArchivos {
     private static final String ARCHIVO_ECOSISTEMA = CARPETA_ARCHIVOS + "/ecosistema.txt";
     private static final String ARCHIVO_ESTADOS = CARPETA_ARCHIVOS + "/estado_turnos.txt";
     
+    private static final String SEPARADOR = "###";
     /**
      * Crea la carpeta de archivos si no existe
      */
@@ -126,48 +134,202 @@ public class GestorArchivos {
     
     // ==================== MÉTODOS PARA ECOSISTEMA ====================
     
-    /**
-     * Guarda la configuración del ecosistema
+      /**
+     * Guarda una configuración de ecosistema en el archivo ecosistema.txt
+     * Formato: identificador###Descripción completa###datos
+     * Usa ### como separador para no confundir con el | de los datos
      * @param config Configuración a guardar
-     * @return true si se guardó exitosamente
+     * @return Nombre del identificador guardado (timestamp)
      */
-    public static boolean guardarEcosistema(ConfiguracionEscenario config) {
-        crearCarpetaSiNoExiste();
-        
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ARCHIVO_ECOSISTEMA))) {
-            writer.write(config.toString());
-            writer.newLine();
-            return true;
+    public static String guardarEcosistema(ConfiguracionEscenario config) {
+        try {
+            crearCarpetaSiNoExiste();
+            crearArchivoSiNoExiste(ARCHIVO_ECOSISTEMA);
+            
+            // Generar identificador único basado en fecha y hora
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String identificador = config.getNombreEscenario().replace(" ", "_") + "_" + timestamp;
+            
+            // Generar descripción completa
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+            String fecha = sdf.format(new Date());
+            
+            String descripcionCompleta = String.format("%s - %s (P:%d, D:%d, TE:%d, Turnos:%d)",
+                config.getNombreEscenario(),
+                fecha,
+                config.getCantidadPresasIniciales(),
+                config.getCantidadDepredadoresIniciales(),
+                config.getCantidadTerceraEspecieIniciales(),
+                config.getMaxTurnos());
+            
+            // Formato: identificador###descripcion###datos
+            // Usa ### para separar las 3 partes principales
+            String linea = identificador + SEPARADOR + descripcionCompleta + SEPARADOR + config.toString();
+            
+            // Guardar en archivo (append)
+            try (PrintWriter writer = new PrintWriter(new FileWriter(ARCHIVO_ECOSISTEMA, true))) {
+                writer.println(linea);
+            }
+            
+            System.out.println("✅ Ecosistema guardado: " + identificador);
+            
+            return identificador;
+            
         } catch (IOException e) {
-            System.err.println("Error al guardar ecosistema: " + e.getMessage());
-            return false;
+            System.err.println("❌ Error al guardar ecosistema: " + e.getMessage());
+            return null;
         }
     }
     
     /**
-     * Lee la configuración del ecosistema desde el archivo
+     * Carga una configuración de ecosistema desde el archivo
+     * @param identificador Identificador único del ecosistema
      * @return ConfiguracionEscenario o null si no existe
      */
-    public static ConfiguracionEscenario leerEcosistema() {
-        crearCarpetaSiNoExiste();
-        File archivo = new File(ARCHIVO_ECOSISTEMA);
-        
-        if (!archivo.exists()) {
-            return null;
-        }
-        
-        try (BufferedReader reader = new BufferedReader(new FileReader(ARCHIVO_ECOSISTEMA))) {
-            String linea = reader.readLine();
-            if (linea != null && !linea.trim().isEmpty()) {
-                return ConfiguracionEscenario.fromString(linea);
+    public static ConfiguracionEscenario cargarEcosistema(String identificador) {
+        try {
+            crearCarpetaSiNoExiste();
+            
+            if (!Files.exists(Paths.get(ARCHIVO_ECOSISTEMA))) {
+                System.err.println("❌ Archivo ecosistema.txt no encontrado");
+                return null;
             }
-        } catch (IOException e) {
-            System.err.println("Error al leer ecosistema: " + e.getMessage());
+            
+            try (BufferedReader reader = new BufferedReader(new FileReader(ARCHIVO_ECOSISTEMA))) {
+                String linea;
+                while ((linea = reader.readLine()) != null) {
+                    if (linea.trim().isEmpty()) continue;
+                    
+                    // Split usando el separador especial ###
+                    String[] partes = linea.split(SEPARADOR);
+                    if (partes.length >= 3 && partes[0].equals(identificador)) {
+                        // partes[0] = identificador
+                        // partes[1] = descripción
+                        // partes[2] = datos de configuración (con | internos)
+                        return ConfiguracionEscenario.fromString(partes[2]);
+                    }
+                }
+            }
+            
+            System.err.println("❌ Ecosistema no encontrado: " + identificador);
+            
+        } catch (Exception e) {
+            System.err.println("❌ Error al cargar ecosistema: " + e.getMessage());
+            e.printStackTrace();
         }
         
         return null;
     }
     
+    /**
+     * Obtiene la lista de todos los ecosistemas guardados
+     * Lee el archivo ecosistema.txt
+     * @return Map con identificador y descripción completa
+     */
+    public static Map<String, String> listarEcosistemas() {
+        Map<String, String> ecosistemas = new LinkedHashMap<>();
+        
+        try {
+            crearCarpetaSiNoExiste();
+            
+            if (!Files.exists(Paths.get(ARCHIVO_ECOSISTEMA))) {
+                return ecosistemas;
+            }
+            
+            try (BufferedReader reader = new BufferedReader(new FileReader(ARCHIVO_ECOSISTEMA))) {
+                String linea;
+                while ((linea = reader.readLine()) != null) {
+                    if (linea.trim().isEmpty()) continue;
+                    
+                    // Split usando el separador especial ###
+                    String[] partes = linea.split(SEPARADOR);
+                    if (partes.length >= 2) {
+                        // partes[0] = identificador
+                        // partes[1] = descripción completa
+                        ecosistemas.put(partes[0], partes[1]);
+                    }
+                }
+            }
+            
+        } catch (IOException e) {
+            System.err.println("❌ Error al listar ecosistemas: " + e.getMessage());
+        }
+        
+        return ecosistemas;
+    }
+    
+    /**
+     * Elimina un ecosistema del archivo
+     * @param identificador Identificador del ecosistema a eliminar
+     * @return true si se eliminó correctamente
+     */
+    public static boolean eliminarEcosistema(String identificador) {
+        try {
+            File inputFile = new File(ARCHIVO_ECOSISTEMA);
+            File tempFile = new File(ARCHIVO_ECOSISTEMA + ".tmp");
+            
+            if (!inputFile.exists()) {
+                return false;
+            }
+            
+            boolean encontrado = false;
+            
+            try (BufferedReader reader = new BufferedReader(new FileReader(inputFile));
+                 PrintWriter writer = new PrintWriter(new FileWriter(tempFile))) {
+                
+                String linea;
+                while ((linea = reader.readLine()) != null) {
+                    String[] partes = linea.split(SEPARADOR);
+                    if (partes.length >= 1 && !partes[0].equals(identificador)) {
+                        writer.println(linea);
+                    } else {
+                        encontrado = true;
+                    }
+                }
+            }
+            
+            if (encontrado) {
+                // Reemplazar archivo original
+                Files.delete(inputFile.toPath());
+                Files.move(tempFile.toPath(), inputFile.toPath());
+                return true;
+            } else {
+                // No se encontró, eliminar archivo temporal
+                Files.deleteIfExists(tempFile.toPath());
+                return false;
+            }
+            
+        } catch (IOException e) {
+            System.err.println("❌ Error al eliminar ecosistema: " + e.getMessage());
+            return false;
+        }
+    }
+    
+    /**
+     * Obtiene una descripción legible de un ecosistema
+     * @param identificador Identificador del ecosistema
+     * @return Descripción o null si no existe
+     */
+    public static String obtenerDescripcion(String identificador) {
+        Map<String, String> ecosistemas = listarEcosistemas();
+        return ecosistemas.get(identificador);
+    }
+    
+    /**
+     * Verifica si existe un ecosistema con ese identificador
+     */
+    public static boolean existeEcosistema(String identificador) {
+        return listarEcosistemas().containsKey(identificador);
+    }
+    
+    /**
+     * Obtiene el número total de ecosistemas guardados
+     */
+    public static int contarEcosistemas() {
+        return listarEcosistemas().size();
+    }
+     
+   
     // ==================== MÉTODOS PARA ESTADOS DE TURNOS ====================
     
     /**
@@ -240,17 +402,6 @@ public class GestorArchivos {
      * Limpia el archivo de ecosistema
      * @return true si se limpió exitosamente
      */
-    public static boolean limpiarArchivoEcosistema() {
-        crearCarpetaSiNoExiste();
-        
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ARCHIVO_ECOSISTEMA))) {
-            // Escribir archivo vacío
-            return true;
-        } catch (IOException e) {
-            System.err.println("Error al limpiar archivo ecosistema: " + e.getMessage());
-            return false;
-        }
-    }
     
     /**
      * Obtiene las rutas de los archivos (útil para debugging)

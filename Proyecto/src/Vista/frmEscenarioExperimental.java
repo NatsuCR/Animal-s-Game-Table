@@ -8,6 +8,7 @@ import Controlador.EcosistemaControlador;
 import Modelo.ConfiguracionEscenario;
 import Modelo.Ecosistema;
 import javax.swing.JOptionPane;
+import Datos.GestorArchivos;
 
 /**
  *
@@ -263,30 +264,31 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-     private void configurarValoresIniciales() {
+    private void configurarValoresIniciales() {
         // Llenar combo de tercera especie
         cmbTerceraEspecie.removeAllItems();
         cmbTerceraEspecie.addItem("Carroñero (5 iniciales)");
         cmbTerceraEspecie.addItem("Carroñero (10 iniciales)");
         cmbTerceraEspecie.addItem("Carroñero (15 iniciales)");
-        
+
         // Llenar combo de mutaciones
         cmbMutaciones.removeAllItems();
         cmbMutaciones.addItem("Velocidad aumentada");
         cmbMutaciones.addItem("Resistencia mejorada");
         cmbMutaciones.addItem("Visión ampliada");
         cmbMutaciones.addItem("Mutación aleatoria");
-        
+
         // Valor por defecto de turnos
         txtTurnos.setText("50");
-        
+
         // Seleccionar "No" por defecto
         rbtNoTerceraEspecie.setSelected(true);
         rbtNoMutar.setSelected(true);
     }
-    
-        /**
+
+    /**
      * Valida que todos los datos del formulario sean correctos
+     *
      * @return true si todo es válido, false en caso contrario
      */
     private boolean validarDatos() {
@@ -294,65 +296,66 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         String turnosTexto = txtTurnos.getText().trim();
         if (turnosTexto.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                "Debe ingresar el número de turnos",
-                "Validación",
-                JOptionPane.WARNING_MESSAGE);
+                    "Debe ingresar el número de turnos",
+                    "Validación",
+                    JOptionPane.WARNING_MESSAGE);
             txtTurnos.requestFocus();
             return false;
         }
-        
+
         // Validar que sea un número válido
         try {
             int turnos = Integer.parseInt(turnosTexto);
             if (turnos <= 0 || turnos > 1000) {
                 JOptionPane.showMessageDialog(this,
-                    "El número de turnos debe estar entre 1 y 1000",
-                    "Validación",
-                    JOptionPane.WARNING_MESSAGE);
+                        "El número de turnos debe estar entre 1 y 1000",
+                        "Validación",
+                        JOptionPane.WARNING_MESSAGE);
                 txtTurnos.requestFocus();
                 return false;
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this,
-                "El número de turnos debe ser un valor numérico válido",
-                "Validación",
-                JOptionPane.WARNING_MESSAGE);
+                    "El número de turnos debe ser un valor numérico válido",
+                    "Validación",
+                    JOptionPane.WARNING_MESSAGE);
             txtTurnos.requestFocus();
             return false;
         }
-        
+
         // Validar que si seleccionó "Sí" a tercera especie, haya seleccionado una opción
         if (rbtSiTerceraEspecie.isSelected() && cmbTerceraEspecie.getSelectedIndex() == -1) {
             JOptionPane.showMessageDialog(this,
-                "Debe seleccionar un tipo de tercera especie",
-                "Validación",
-                JOptionPane.WARNING_MESSAGE);
+                    "Debe seleccionar un tipo de tercera especie",
+                    "Validación",
+                    JOptionPane.WARNING_MESSAGE);
             return false;
         }
-        
+
         // Validar que si seleccionó "Sí" a mutaciones, haya seleccionado una opción
         if (rbtSiMutar.isSelected() && cmbMutaciones.getSelectedIndex() == -1) {
             JOptionPane.showMessageDialog(this,
-                "Debe seleccionar un tipo de mutación",
-                "Validación",
-                JOptionPane.WARNING_MESSAGE);
+                    "Debe seleccionar un tipo de mutación",
+                    "Validación",
+                    JOptionPane.WARNING_MESSAGE);
             return false;
         }
-        
+
         return true;
     }
-    
+
     /**
      * Crea la configuración del escenario basándose en las selecciones del usuario
+     *
      * @return ConfiguracionEscenario creada
      */
     private ConfiguracionEscenario crearConfiguracion() {
         ConfiguracionEscenario config;
         int turnos = Integer.parseInt(txtTurnos.getText().trim());
-        
+
         // Crear configuración según el tipo de escenario seleccionado
         String tipoEscenario = (String) cmbEcosistemas.getSelectedItem();
-        
+
         switch (tipoEscenario) {
             case "Equilibrado":
                 config = ConfiguracionEscenario.crearEscenarioEquilibrado(turnos);
@@ -366,72 +369,79 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
             default:
                 config = ConfiguracionEscenario.crearEscenarioEquilibrado(turnos);
         }
-        
+
         // Activar tercera especie si fue seleccionada
         if (rbtSiTerceraEspecie.isSelected()) {
             String seleccion = (String) cmbTerceraEspecie.getSelectedItem();
             int cantidad = 5; // Por defecto
-            
+
             if (seleccion.contains("10 iniciales")) {
                 cantidad = 10;
             } else if (seleccion.contains("15 iniciales")) {
                 cantidad = 15;
             }
-            
+
             config.activarTerceraEspecie(cantidad);
         }
-        
+
         // Activar mutaciones si fue seleccionado
         if (rbtSiMutar.isSelected()) {
             config.activarMutaciones();
         }
-        
+
         return config;
     }
-    
+
     /**
      * Inicia el ecosistema y abre el formulario del simulador
      */
-    
     private void iniciarEcosistema() {
         try {
             // Crear configuración
             ConfiguracionEscenario config = crearConfiguracion();
-            
+
             // Validar configuración
             if (!config.validar()) {
                 JOptionPane.showMessageDialog(this,
-                    "La configuración del escenario no es válida",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
+                        "La configuración del escenario no es válida",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            
+
+            String nombreArchivo = GestorArchivos.guardarEcosistema(config);
+
+            if (nombreArchivo != null) {
+                System.out.println("✅ Ecosistema guardado: " + nombreArchivo);
+            } else {
+                System.err.println("⚠️ Advertencia: No se pudo guardar el ecosistema");
+            }
+
             // Crear ecosistema
             Ecosistema ecosistema = controlador.crearEcosistema(config);
-            
+
             // Actualizar menú principal con el controlador
-            menuPrincipal.setControlador(controlador);
-            
+            menuPrincipal.setControlador(controlador, true);
+
             // Cerrar este diálogo
             this.dispose();
-            
+
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
-                "Error al crear el ecosistema: " + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
+                    "Error al crear el ecosistema: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
 
-     
+
     private void btnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarActionPerformed
         // TODO add your handling code here:
         if (!validarDatos()) {
             return;
         }
-        
+
         iniciarEcosistema();
     }//GEN-LAST:event_btnConfirmarActionPerformed
 
