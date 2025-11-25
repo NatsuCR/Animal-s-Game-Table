@@ -4,14 +4,13 @@
  */
 package Controlador;
 
-
 import Modelo.*;
 import java.util.List;
 import java.util.Random;
 import Datos.GestorEcosistema;
+
 /**
- * Gestor que maneja toda la lógica de negocio de los Depredadores
- * Métodos estáticos para mover, cazar, reproducir y procesar turnos
+ * Gestor que maneja toda la lógica de negocio de los Depredadores Métodos estáticos para mover, cazar, reproducir y procesar turnos
  */
 public class GestorDepredador {
     
@@ -21,50 +20,52 @@ public class GestorDepredador {
     public static void mover(Depredador depredador, Ecosistema ecosistema) {
         // Primero buscar presas adyacentes
         List<Celda> celdasConPresas = GestorEcosistema.obtenerCeldasConPresasAdyacentes(
-            ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
+                ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
         );
-        
+
         if (!celdasConPresas.isEmpty()) {
             // Hay presas cerca, atacar una aleatoria
             Random rand = new Random();
             Celda celdaPresa = celdasConPresas.get(rand.nextInt(celdasConPresas.size()));
-            
-            // Comer la presa
-            Presa presaComida = (Presa) celdaPresa.getContenido();
-            GestorEcosistema.eliminarAnimal(ecosistema, presaComida);
-            
+
             // Guardar posición anterior
             int posXAnterior = depredador.getPosicionX();
             int posYAnterior = depredador.getPosicionY();
+
+            // Comer la presa
+            Presa presaComida = (Presa) celdaPresa.getContenido();
             
+            // Eliminar la presa
+            GestorEcosistema.eliminarAnimal(ecosistema, presaComida);
+
             // Mover el depredador a esa celda
             GestorEcosistema.moverAnimal(ecosistema, depredador, celdaPresa.getX(), celdaPresa.getY());
-            
+
             // Registrar que comió
             comer(depredador, presaComida, ecosistema);
-            
+
             return;
         }
-        
+
         // No hay presas cerca, moverse a celda vacía
         List<Celda> celdasVacias = GestorEcosistema.obtenerCeldasVaciasAdyacentes(
-            ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
+                ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
         );
-        
+
         if (celdasVacias.isEmpty()) {
             return; // No hay donde moverse
         }
-        
+
         // Moverse a celda vacía aleatoria
         Random rand = new Random();
         Celda celdaDestino = celdasVacias.get(rand.nextInt(celdasVacias.size()));
-        
+
         // Guardar posición anterior
         int posXAnterior = depredador.getPosicionX();
         int posYAnterior = depredador.getPosicionY();
-        
+
         GestorEcosistema.moverAnimal(ecosistema, depredador, celdaDestino.getX(), celdaDestino.getY());
-        
+
         // Registrar evento
         ecosistema.agregarEvento("Depredador " + depredador.getId() + " se movió de (" + 
                                 posXAnterior + "," + posYAnterior + ") a (" + 

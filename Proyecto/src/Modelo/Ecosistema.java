@@ -17,6 +17,7 @@ public class Ecosistema {
     private List<Presa> presas;
     private List<Depredador> depredadores;
     private List<TerceraEspecie> tercerasEspecies;
+    private List<Cadaver> cadaveres;
     private int turnoActual;
     private int maxTurnos;
     private String tipoEscenario;
@@ -31,6 +32,7 @@ public class Ecosistema {
         this.presas = new ArrayList<>();
         this.depredadores = new ArrayList<>();
         this.tercerasEspecies = new ArrayList<>();
+        this.cadaveres = new ArrayList<>();
         this.historialTurnos = new ArrayList<>();
         this.eventosActuales = new ArrayList<>();
         this.turnoActual = 0;
@@ -79,6 +81,14 @@ public class Ecosistema {
     
     public void setTercerasEspecies(List<TerceraEspecie> tercerasEspecies) {
         this.tercerasEspecies = tercerasEspecies;
+    }
+
+    public List<Cadaver> getCadaveres() {
+        return cadaveres;
+    }
+
+    public void setCadaveres(List<Cadaver> cadaveres) {
+        this.cadaveres = cadaveres;
     }
     
     public int getTurnoActual() {

@@ -112,7 +112,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                 .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(34, 34, 34)
                 .addComponent(lblInfoCarroneros, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(126, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlBannerLayout.setVerticalGroup(
             pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -127,7 +127,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                             .addComponent(jLabel1)
                             .addComponent(lblUsuario)
                             .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(73, 73, 73))
+                .addGap(10, 10, 10))
         );
 
         pnlEcosistema.setForeground(new java.awt.Color(153, 153, 153));
@@ -136,7 +136,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlEcosistema.setLayout(pnlEcosistemaLayout);
         pnlEcosistemaLayout.setHorizontalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 756, Short.MAX_VALUE)
         );
         pnlEcosistemaLayout.setVerticalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -204,36 +204,28 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlOpcionesJuegoLayout.setHorizontalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(14, 14, 14)
                 .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addComponent(btnCargarEcosistema)
                     .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnPausar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnReanudar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnVerReporte, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
-                        .addGap(3, 3, 3)
-                        .addComponent(btnCargarEcosistema)))
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addContainerGap(42, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(39, 39, 39))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(62, 62, 62))
+                        .addComponent(btnVerReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(60, Short.MAX_VALUE))
         );
         pnlOpcionesJuegoLayout.setVerticalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel2)
-                .addGap(33, 33, 33)
+                .addGap(27, 27, 27)
                 .addComponent(btnCargarEcosistema)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 154, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 261, Short.MAX_VALUE)
                 .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnPausar)
@@ -241,7 +233,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                 .addComponent(btnReanudar)
                 .addGap(18, 18, 18)
                 .addComponent(btnVerReporte)
-                .addGap(22, 22, 22))
+                .addGap(25, 25, 25))
         );
 
         javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
@@ -366,7 +358,6 @@ public void setControlador(EcosistemaControlador controlador) {
     
 }
 
-// ===== MÉTODO cargarListaEcosistemas() CORREGIDO =====
 
 /**
  * Carga la lista de ecosistemas guardados en el combo (SOLO NOMBRES)
@@ -447,6 +438,8 @@ private void cargarListaEcosistemas() {
     try {
         // Crear ecosistema (pero NO guardarlo de nuevo)
         nuevoControlador.crearEcosistema(config);
+        
+        nuevoControlador.poblarEcosistema();
         
         System.out.println("✅ Ecosistema cargado exitosamente (sin duplicar)");
         
@@ -635,7 +628,7 @@ private void cargarListaEcosistemas() {
             pintarMapa.inicializarMatriz(pnlEcosistema);
 
             // Abrir diálogo de configuración
-            mniEscenarioExperimentalActionPerformed(null);
+            //mniEscenarioExperimentalActionPerformed(null);
         }
     }
 
