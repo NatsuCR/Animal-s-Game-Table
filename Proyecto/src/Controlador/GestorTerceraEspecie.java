@@ -207,10 +207,13 @@ public class GestorTerceraEspecie {
     }
 
     /**
-     * Verifica si el carroñero debe morir de hambre Los carroñeros son más resistentes, no mueren
+     * Verifica si el carroñero debe morir de hambre Los carroñeros mutados son súper resistentes (8 turnos en lugar de 5)
      */
     public static boolean debeMorirDeHambre(TerceraEspecie carronero) {
-        return false; // Los carroñeros no mueren de hambre
+        // Carroñeros normales: mueren tras 5 turnos sin comer
+        // Carroñeros mutados: metabolismo ultra-eficiente, mueren tras 8 turnos
+        int turnosMaximos = carronero.isEstaMutado() ? 8 : 5;
+        return carronero.getTurnosSinAlimento() >= turnosMaximos;
     }
 
     /**
@@ -242,9 +245,8 @@ public class GestorTerceraEspecie {
      */
     public static String getDescripcionEspecie() {
         return "CARROÑERO - Se alimenta de animales muertos. "
-                + "No caza activamente. Se mueve lentamente (cada 2 turnos). "
                 + "Se reproduce si ha comido al menos 1 vez en los últimos 2 turnos. "
-                + "No muere de hambre (es más resistente).";
+                + "Muere a los 5 turnos sin haber comido, mucho más resistente que los demás.";
     }
 
     /**

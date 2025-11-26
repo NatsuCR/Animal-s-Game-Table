@@ -7,7 +7,11 @@ import Controlador.EcosistemaControlador;
 import Datos.GestorArchivos;
 import Modelo.ConfiguracionEscenario;
 import Modelo.Ecosistema;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.util.Map;
+import javax.swing.ImageIcon;
+import javax.swing.JPanel;
 import javax.swing.Timer;
 
 /**
@@ -136,7 +140,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlEcosistema.setLayout(pnlEcosistemaLayout);
         pnlEcosistemaLayout.setHorizontalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 756, Short.MAX_VALUE)
+            .addGap(0, 780, Short.MAX_VALUE)
         );
         pnlEcosistemaLayout.setVerticalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -204,7 +208,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlOpcionesJuegoLayout.setHorizontalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
+                .addGap(15, 15, 15)
                 .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
                     .addComponent(btnCargarEcosistema)
@@ -214,7 +218,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                         .addComponent(btnReanudar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnVerReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(60, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
         pnlOpcionesJuegoLayout.setVerticalGroup(
             pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -225,7 +229,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
                 .addComponent(btnCargarEcosistema)
                 .addGap(18, 18, 18)
                 .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 261, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 303, Short.MAX_VALUE)
                 .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnPausar)
@@ -318,7 +322,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
 public void setControlador(EcosistemaControlador controlador, boolean esNuevoEcosistema) {
     this.controlador = controlador;
     

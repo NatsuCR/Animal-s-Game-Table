@@ -13,7 +13,7 @@ import Datos.GestorEcosistema;
  * Gestor que maneja toda la lógica de negocio de los Depredadores Métodos estáticos para mover, cazar, reproducir y procesar turnos
  */
 public class GestorDepredador {
-    
+
     /**
      * Mueve un depredador (busca presas o se mueve a celda vacía)
      */
@@ -34,7 +34,7 @@ public class GestorDepredador {
 
             // Comer la presa
             Presa presaComida = (Presa) celdaPresa.getContenido();
-            
+
             // Eliminar la presa
             GestorEcosistema.eliminarAnimal(ecosistema, presaComida);
 
@@ -43,7 +43,6 @@ public class GestorDepredador {
 
             // Registrar que comió
             comer(depredador, presaComida, ecosistema);
-
             return;
         }
 
@@ -67,50 +66,52 @@ public class GestorDepredador {
         GestorEcosistema.moverAnimal(ecosistema, depredador, celdaDestino.getX(), celdaDestino.getY());
 
         // Registrar evento
-        ecosistema.agregarEvento("Depredador " + depredador.getId() + " se movió de (" + 
-                                posXAnterior + "," + posYAnterior + ") a (" + 
-                                celdaDestino.getX() + "," + celdaDestino.getY() + ")");
+        ecosistema.agregarEvento("Depredador " + depredador.getId() + " se movió de ("
+                + posXAnterior + "," + posYAnterior + ") a ("
+                + celdaDestino.getX() + "," + celdaDestino.getY() + ")");
     }
-    
+
     /**
-     * Verifica si el depredador puede reproducirse
+     * Verifica si el depredador puede reproducirse Los depredadores mutados necesitan más comida (2 en lugar de 1) - trade-off
      */
     public static boolean puedeReproducirse(Depredador depredador) {
-        return depredador.getVecesComidoUltimos3Turnos() >= 1;
+        // Depredadores mutados necesitan más comida para reproducirse - desventaja
+        int comidasNecesarias = depredador.isEstaMutado() ? 2 : 1;
+        return depredador.getVecesComidoUltimos3Turnos() >= comidasNecesarias;
     }
-    
+
     /**
      * Crea un nuevo depredador en una celda vacía adyacente
      */
     public static Depredador reproducir(Depredador depredador, Ecosistema ecosistema) {
         // Obtener celdas vacías adyacentes
         List<Celda> celdasVacias = GestorEcosistema.obtenerCeldasVaciasAdyacentes(
-            ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
+                ecosistema, depredador.getPosicionX(), depredador.getPosicionY()
         );
-        
+
         if (celdasVacias.isEmpty()) {
             return null; // No hay espacio
         }
-        
+
         // Seleccionar una celda aleatoria
         Random rand = new Random();
         Celda celdaDestino = celdasVacias.get(rand.nextInt(celdasVacias.size()));
-        
+
         // Crear nuevo depredador
         Depredador nuevoDepredador = new Depredador(celdaDestino.getX(), celdaDestino.getY());
-        
+
         // Si el padre está mutado, la cría también (50% probabilidad)
         if (depredador.isEstaMutado() && rand.nextBoolean()) {
             nuevoDepredador.mutar();
         }
-        
+
         // Registrar evento
-        ecosistema.agregarEvento("Depredador " + depredador.getId() + " se reprodujo en (" + 
-                                celdaDestino.getX() + "," + celdaDestino.getY() + ")");
-        
+        ecosistema.agregarEvento("Depredador " + depredador.getId() + " se reprodujo en ("
+                + celdaDestino.getX() + "," + celdaDestino.getY() + ")");
+
         return nuevoDepredador;
     }
-    
+
     /**
      * Registra que el depredador comió una presa
      */
@@ -118,34 +119,36 @@ public class GestorDepredador {
         depredador.setTurnosSinComer(0);
         depredador.setTurnosDesdeUltimaComida(0);
         depredador.setVecesComidoUltimos3Turnos(depredador.getVecesComidoUltimos3Turnos() + 1);
-        
+
         // Registrar evento
-        ecosistema.agregarEvento("Depredador " + depredador.getId() + " comió a Presa " + 
-                                presa.getId() + " en (" + presa.getPosicionX() + 
-                                "," + presa.getPosicionY() + ")");
+        ecosistema.agregarEvento("Depredador " + depredador.getId() + " comió a Presa "
+                + presa.getId() + " en (" + presa.getPosicionX()
+                + "," + presa.getPosicionY() + ")");
     }
-    
+
     /**
-     * Verifica si el depredador debe morir por hambre
+     * Verifica si el depredador debe morir por hambre Los depredadores mutados son más resistentes (4 turnos en lugar de 3)
      */
     public static boolean debeMorirDeHambre(Depredador depredador) {
-        return depredador.getTurnosSinComer() >= 3;
+        // Depredadores mutados aguantan más sin comer - ventaja evolutiva
+        int turnosMaximos = depredador.isEstaMutado() ? 4 : 3;
+        return depredador.getTurnosSinComer() >= turnosMaximos;
     }
-    
+
     /**
      * Actualiza los contadores del depredador
      */
     public static void actualizarContadores(Depredador depredador) {
         depredador.setTurnosSinComer(depredador.getTurnosSinComer() + 1);
         depredador.setTurnosDesdeUltimaComida(depredador.getTurnosDesdeUltimaComida() + 1);
-        
+
         // Cada 3 turnos, resetear el contador de comidas recientes
         if (depredador.getTurnosDesdeUltimaComida() >= 3) {
             depredador.setVecesComidoUltimos3Turnos(0);
             depredador.setTurnosDesdeUltimaComida(0);
         }
     }
-    
+
     /**
      * Procesa el turno del depredador
      */

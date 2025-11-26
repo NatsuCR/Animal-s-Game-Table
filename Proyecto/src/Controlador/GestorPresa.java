@@ -4,9 +4,9 @@ import Modelo.*;
 import java.util.List;
 import java.util.Random;
 import Datos.GestorEcosistema;
+
 /**
- * Gestor que maneja toda la lógica de negocio de las Presas Métodos estáticos
- * para mover, reproducir y procesar turnos
+ * Gestor que maneja toda la lógica de negocio de las Presas Métodos estáticos para mover, reproducir y procesar turnos
  */
 public class GestorPresa {
 
@@ -43,9 +43,12 @@ public class GestorPresa {
 
     /**
      * Verifica si la presa puede reproducirse
+     * Las presas mutadas se reproducen más rápido (1 turno en lugar de 2)
      */
     public static boolean puedeReproducirse(Presa presa) {
-        return presa.getTurnosConsecutivosSobrevivido() >= 2;
+        // Presas mutadas se reproducen más rápido - ventaja evolutiva
+        int turnosNecesarios = presa.isEstaMutado() ? 1 : 2;
+        return presa.getTurnosConsecutivosSobrevivido() >= turnosNecesarios;
     }
 
     /**

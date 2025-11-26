@@ -123,7 +123,7 @@ public class EcosistemaControlador {
 
         // 3. Procesar muertes (hambre)
         procesarMuertes();
-        
+
         procesarCadaveres();
 
         // 4. Actualizar contadores de todos los animales
@@ -211,11 +211,12 @@ public class EcosistemaControlador {
     /**
      * Procesa las muertes por hambre usando gestores
      */
-   private void procesarMuertes() {
+    private void procesarMuertes() {
     ecosistema.agregarEvento("--- Fase de Muerte ---");
     
     Celda[][] matriz = ecosistema.getMatriz();
     List<Depredador> depredadoresAEliminar = new ArrayList<>();
+    List<TerceraEspecie> carronerosAEliminar = new ArrayList<>();
     
     // Procesar muerte de depredadores por hambre
     for (Depredador depredador : ecosistema.getDepredadores()) {
@@ -232,73 +233,88 @@ public class EcosistemaControlador {
         }
     }
     
-    ecosistema.getDepredadores().removeAll(depredadoresAEliminar);
-    
-    // NO llamar procesarCadaveres aquí - se hace después en ejecutarTurno
-}
-    
-    private void procesarCadaveres() {
-    Celda[][] matriz = ecosistema.getMatriz();
-    List<Cadaver> cadaveresAEliminar = new ArrayList<>();
-    
-    for (Cadaver cadaver : ecosistema.getCadaveres()) {
-        int x = cadaver.getPosicionX();
-        int y = cadaver.getPosicionY();
-        
-        // Verificar si hay un carroñero EN LA MISMA celda
-        Celda celdaCadaver = matriz[x][y];
-        boolean hayCarroneroEncima = false;
-        
-        if (!celdaCadaver.estaVacia()) {
-            Animal contenido = celdaCadaver.getContenido();
+    // Procesar muerte de carroñeros por hambre
+    for (TerceraEspecie carronero : ecosistema.getTercerasEspecies()) {
+        if (GestorTerceraEspecie.debeMorirDeHambre(carronero)) {
+            carronerosAEliminar.add(carronero);
             
-            // Si el contenido es TerceraEspecie, el carroñero se lo está comiendo
-            if (contenido instanceof TerceraEspecie) {
-                GestorTerceraEspecie.alimentarse((TerceraEspecie)contenido, cadaver, ecosistema);
-                hayCarroneroEncima = true;
-                cadaveresAEliminar.add(cadaver);
-                ecosistema.agregarEvento("Cadáver en (" + x + "," + y + ") fue consumido por carroñero");
-                continue;
-            }
+            ecosistema.agregarEvento("Carroñero " + carronero.getId() + " murió de hambre en (" +
+                carronero.getPosicionX() + "," + carronero.getPosicionY() + ")");
             
-            // Si el contenido es el mismo cadáver, está intacto
-            if (contenido instanceof Cadaver && contenido == cadaver) {
-                // El cadáver sigue ahí sin ser comido
-                cadaver.incrementarDescomposicion();
-                
-                if (cadaver.estaDescompuesto()) {
-                    cadaveresAEliminar.add(cadaver);
-                    celdaCadaver.removerAnimal();
-                    ecosistema.agregarEvento("Cadáver en (" + x + "," + y + ") se descompuso completamente");
-                }
-            }
+            // Crear cadáver (otros carroñeros pueden comerlo - canibalismo en situación extrema)
+            Cadaver cadaver = new Cadaver(carronero.getPosicionX(), carronero.getPosicionY(), "Carroñero");
+            ecosistema.getCadaveres().add(cadaver);
+            matriz[cadaver.getPosicionX()][cadaver.getPosicionY()].colocarAnimal(cadaver);
         }
     }
     
-    ecosistema.getCadaveres().removeAll(cadaveresAEliminar);
+    // Eliminar animales muertos de las listas
+    ecosistema.getDepredadores().removeAll(depredadoresAEliminar);
+    ecosistema.getTercerasEspecies().removeAll(carronerosAEliminar);
 }
+
+    private void procesarCadaveres() {
+        Celda[][] matriz = ecosistema.getMatriz();
+        List<Cadaver> cadaveresAEliminar = new ArrayList<>();
+
+        for (Cadaver cadaver : ecosistema.getCadaveres()) {
+            int x = cadaver.getPosicionX();
+            int y = cadaver.getPosicionY();
+
+            // Verificar si hay un carroñero EN LA MISMA celda
+            Celda celdaCadaver = matriz[x][y];
+            boolean hayCarroneroEncima = false;
+
+            if (!celdaCadaver.estaVacia()) {
+                Animal contenido = celdaCadaver.getContenido();
+
+                // Si el contenido es TerceraEspecie, el carroñero se lo está comiendo
+                if (contenido instanceof TerceraEspecie) {
+                    GestorTerceraEspecie.alimentarse((TerceraEspecie) contenido, cadaver, ecosistema);
+                    hayCarroneroEncima = true;
+                    cadaveresAEliminar.add(cadaver);
+                    ecosistema.agregarEvento("Cadáver en (" + x + "," + y + ") fue consumido por carroñero");
+                    continue;
+                }
+
+                // Si el contenido es el mismo cadáver, está intacto
+                if (contenido instanceof Cadaver && contenido == cadaver) {
+                    // El cadáver sigue ahí sin ser comido
+                    cadaver.incrementarDescomposicion();
+
+                    if (cadaver.estaDescompuesto()) {
+                        cadaveresAEliminar.add(cadaver);
+                        celdaCadaver.removerAnimal();
+                        ecosistema.agregarEvento("Cadáver en (" + x + "," + y + ") se descompuso completamente");
+                    }
+                }
+            }
+        }
+
+        ecosistema.getCadaveres().removeAll(cadaveresAEliminar);
+    }
 
     /**
      * Los carroñeros cercanos se alimentan de un cadáver usando GestorTerceraEspecie
      */
     private void alimentarCarronerosDelCadaver(Animal cadaver) {
-    if (ecosistema.getTercerasEspecies().isEmpty()) {
-        return;
-    }
-    
-    int x = cadaver.getPosicionX();
-    int y = cadaver.getPosicionY();
-    
-    for (TerceraEspecie carronero : ecosistema.getTercerasEspecies()) {
-        int distX = Math.abs(carronero.getPosicionX() - x);
-        int distY = Math.abs(carronero.getPosicionY() - y);
-        
-        // Solo adyacente directo (arriba, abajo, izquierda, derecha) - NO diagonales
-        if ((distX == 1 && distY == 0) || (distX == 0 && distY == 1)) {
-            GestorTerceraEspecie.alimentarse(carronero, cadaver, ecosistema);
+        if (ecosistema.getTercerasEspecies().isEmpty()) {
+            return;
+        }
+
+        int x = cadaver.getPosicionX();
+        int y = cadaver.getPosicionY();
+
+        for (TerceraEspecie carronero : ecosistema.getTercerasEspecies()) {
+            int distX = Math.abs(carronero.getPosicionX() - x);
+            int distY = Math.abs(carronero.getPosicionY() - y);
+
+            // Solo adyacente directo (arriba, abajo, izquierda, derecha) - NO diagonales
+            if ((distX == 1 && distY == 0) || (distX == 0 && distY == 1)) {
+                GestorTerceraEspecie.alimentarse(carronero, cadaver, ecosistema);
+            }
         }
     }
-}
 
     /**
      * Actualiza los contadores de todos los animales usando sus gestores
@@ -321,62 +337,62 @@ public class EcosistemaControlador {
      * Verifica si alguna especie se extinguió
      */
     private void verificarExtincion() {
-    // Contar especies extintas
-    boolean presasExtintas = ecosistema.getPresas().isEmpty();
-    boolean depredadoresExtintos = ecosistema.getDepredadores().isEmpty();
-    boolean carronerosExtintos = ecosistema.getTercerasEspecies().isEmpty();
-    
-    // Registrar extinciones individuales (solo la primera vez)
-    if (presasExtintas && ecosistema.getTurnoActual() > 0) {
-        // Verificar si ya se registró antes
-        boolean yaRegistrado = false;
-        for (String evento : ecosistema.getEventosActuales()) {
-            if (evento.contains("Las presas se han extinguido")) {
-                yaRegistrado = true;
-                break;
+        // Contar especies extintas
+        boolean presasExtintas = ecosistema.getPresas().isEmpty();
+        boolean depredadoresExtintos = ecosistema.getDepredadores().isEmpty();
+        boolean carronerosExtintos = ecosistema.getTercerasEspecies().isEmpty();
+
+        // Registrar extinciones individuales (solo la primera vez)
+        if (presasExtintas && ecosistema.getTurnoActual() > 0) {
+            // Verificar si ya se registró antes
+            boolean yaRegistrado = false;
+            for (String evento : ecosistema.getEventosActuales()) {
+                if (evento.contains("Las presas se han extinguido")) {
+                    yaRegistrado = true;
+                    break;
+                }
+            }
+            if (!yaRegistrado) {
+                ecosistema.agregarEvento("¡EXTINCIÓN! Las presas se han extinguido en el turno "
+                        + ecosistema.getTurnoActual());
             }
         }
-        if (!yaRegistrado) {
-            ecosistema.agregarEvento("¡EXTINCIÓN! Las presas se han extinguido en el turno "
+
+        if (depredadoresExtintos && ecosistema.getTurnoActual() > 0) {
+            boolean yaRegistrado = false;
+            for (String evento : ecosistema.getEventosActuales()) {
+                if (evento.contains("Los depredadores se han extinguido")) {
+                    yaRegistrado = true;
+                    break;
+                }
+            }
+            if (!yaRegistrado) {
+                ecosistema.agregarEvento("¡EXTINCIÓN! Los depredadores se han extinguido en el turno "
+                        + ecosistema.getTurnoActual());
+            }
+        }
+
+        if (carronerosExtintos && ecosistema.getTurnoActual() > 0) {
+            boolean yaRegistrado = false;
+            for (String evento : ecosistema.getEventosActuales()) {
+                if (evento.contains("Los carroñeros se han extinguido")) {
+                    yaRegistrado = true;
+                    break;
+                }
+            }
+            if (!yaRegistrado) {
+                ecosistema.agregarEvento("¡EXTINCIÓN! Los carroñeros se han extinguido en el turno "
+                        + ecosistema.getTurnoActual());
+            }
+        }
+
+        // La simulación SOLO termina cuando TODAS las especies están extintas
+        if (presasExtintas && depredadoresExtintos && carronerosExtintos) {
+            ecosistema.setHayExtincion(true);
+            ecosistema.agregarEvento("¡COLAPSO TOTAL! Todas las especies se han extinguido en el turno "
                     + ecosistema.getTurnoActual());
         }
     }
-    
-    if (depredadoresExtintos && ecosistema.getTurnoActual() > 0) {
-        boolean yaRegistrado = false;
-        for (String evento : ecosistema.getEventosActuales()) {
-            if (evento.contains("Los depredadores se han extinguido")) {
-                yaRegistrado = true;
-                break;
-            }
-        }
-        if (!yaRegistrado) {
-            ecosistema.agregarEvento("¡EXTINCIÓN! Los depredadores se han extinguido en el turno "
-                    + ecosistema.getTurnoActual());
-        }
-    }
-    
-    if (carronerosExtintos && ecosistema.getTurnoActual() > 0) {
-        boolean yaRegistrado = false;
-        for (String evento : ecosistema.getEventosActuales()) {
-            if (evento.contains("Los carroñeros se han extinguido")) {
-                yaRegistrado = true;
-                break;
-            }
-        }
-        if (!yaRegistrado) {
-            ecosistema.agregarEvento("¡EXTINCIÓN! Los carroñeros se han extinguido en el turno "
-                    + ecosistema.getTurnoActual());
-        }
-    }
-    
-    // La simulación SOLO termina cuando TODAS las especies están extintas
-    if (presasExtintas && depredadoresExtintos && carronerosExtintos) {
-        ecosistema.setHayExtincion(true);
-        ecosistema.agregarEvento("¡COLAPSO TOTAL! Todas las especies se han extinguido en el turno "
-                + ecosistema.getTurnoActual());
-    }
-}
 
     /**
      * Inicia la simulación

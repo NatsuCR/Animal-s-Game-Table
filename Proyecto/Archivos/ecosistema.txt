@@ -1,4 +1,2 @@
-Equilibrado_20251124_015823###Equilibrado - 24/11/2025 01:58 (P:15, D:12, TE:0, Turnos:50)###15|12|0|50|Equilibrado|ninguna
-Depredadores_Dominantes_20251124_234330###Depredadores Dominantes - 24/11/2025 23:43 (P:8, D:20, TE:10, Turnos:12)###8|20|10|12|Depredadores Dominantes|tercera_especie
-Equilibrado_20251125_005840###Equilibrado - 25/11/2025 00:58 (P:15, D:12, TE:10, Turnos:20)###15|12|10|20|Equilibrado|tercera_especie
-Equilibrado_20251125_011518###Equilibrado - 25/11/2025 01:15 (P:15, D:12, TE:10, Turnos:40)###15|12|10|40|Equilibrado|tercera_especie
+Equilibrado_20251126_022507###Equilibrado - 26/11/2025 02:25 (P:15, D:12, TE:10, Turnos:30)###15|12|10|30|Equilibrado|mutacion_tercera
+Depredadores_Dominantes_20251126_022721###Depredadores Dominantes - 26/11/2025 02:27 (P:8, D:20, TE:5, Turnos:25)###8|20|5|25|Depredadores Dominantes|mutacion_tercera
