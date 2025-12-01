@@ -76,6 +76,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         mnuOpciones = new javax.swing.JMenu();
         mniEscenarioExperimental = new javax.swing.JMenuItem();
         mniReiniciarSimulacion = new javax.swing.JMenuItem();
+        mniAnalisisComparativo = new javax.swing.JMenuItem();
         mnuCerrarSesio = new javax.swing.JMenu();
         mnuSalir = new javax.swing.JMenu();
 
@@ -288,6 +289,14 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
             }
         });
         mnuOpciones.add(mniReiniciarSimulacion);
+
+        mniAnalisisComparativo.setText("Analisis Comparativo");
+        mniAnalisisComparativo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mniAnalisisComparativoActionPerformed(evt);
+            }
+        });
+        mnuOpciones.add(mniAnalisisComparativo);
 
         mnbMenu.add(mnuOpciones);
 
@@ -724,7 +733,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
         try {
             // Obtener datos del ecosistema
-            String nombreEscenario = controlador.getEcosistema().getTipoEscenario(); 
+            String nombreEscenario = controlador.getEcosistema().getTipoEscenario();
             String extensionActiva = controlador.getEcosistema().getConfiguracion().getExtensionActiva();
 
             // Generar reporte
@@ -770,6 +779,22 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         cargarEcosistemaSeleccionado();
     }//GEN-LAST:event_btnCargarEcosistemaActionPerformed
 
+    private void mniAnalisisComparativoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAnalisisComparativoActionPerformed
+        // TODO add your handling code here:
+        if (controlador == null || controlador.getEcosistema() == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No hay datos de simulación para analizar.\n"
+                    + "Ejecute los tres escenarios primero.",
+                    "Sin Datos",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Abrir ventana de análisis
+        frmAnalisisComparativo ventanaAnalisis = new frmAnalisisComparativo();
+        ventanaAnalisis.setVisible(true);
+    }//GEN-LAST:event_mniAnalisisComparativoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -789,6 +814,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel lblInfoTurno;
     private javax.swing.JLabel lblUsuario;
     private javax.swing.JMenuBar mnbMenu;
+    private javax.swing.JMenuItem mniAnalisisComparativo;
     private javax.swing.JMenuItem mniEscenarioExperimental;
     private javax.swing.JMenuItem mniReiniciarSimulacion;
     private javax.swing.JMenu mnuCerrarSesio;
