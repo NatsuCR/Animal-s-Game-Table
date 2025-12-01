@@ -4,9 +4,11 @@ import Modelo.SesionUsuario;
 import javax.swing.JOptionPane;
 import CargarMapa.PintarMapa;
 import Controlador.EcosistemaControlador;
+import Controlador.ReporteControlador;
 import Datos.GestorArchivos;
 import Modelo.ConfiguracionEscenario;
 import Modelo.Ecosistema;
+import Modelo.Reporte;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.util.Map;
@@ -322,75 +324,73 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    
-public void setControlador(EcosistemaControlador controlador, boolean esNuevoEcosistema) {
-    this.controlador = controlador;
-    
-    if (controlador != null && controlador.getEcosistema() != null) {
-        // Actualizar matriz visual
-        pintarMapa.actualizarMatriz(controlador.getEcosistema());
-        
-        // Actualizar información
-        actualizarPanelInformacion();
-        
-        // Habilitar SOLO el botón Iniciar
-        btnIniciarSimulacion.setEnabled(true);
-        btnPausar.setEnabled(false);
-        btnReanudar.setEnabled(false);
-        
-        // Solo refrescar lista si es un ecosistema NUEVO (no si se está cargando)
-        if (esNuevoEcosistema) {
-            refrescarListaEcosistemas();
+
+    public void setControlador(EcosistemaControlador controlador, boolean esNuevoEcosistema) {
+        this.controlador = controlador;
+
+        if (controlador != null && controlador.getEcosistema() != null) {
+            // Actualizar matriz visual
+            pintarMapa.actualizarMatriz(controlador.getEcosistema());
+
+            // Actualizar información
+            actualizarPanelInformacion();
+
+            // Habilitar SOLO el botón Iniciar
+            btnIniciarSimulacion.setEnabled(true);
+            btnPausar.setEnabled(false);
+            btnReanudar.setEnabled(false);
+
+            // Solo refrescar lista si es un ecosistema NUEVO (no si se está cargando)
+            if (esNuevoEcosistema) {
+                refrescarListaEcosistemas();
+            }
+
+            // Mensaje
+            String accion = esNuevoEcosistema ? "creado" : "cargado";
+            JOptionPane.showMessageDialog(this,
+                    "Ecosistema " + accion + ".\n"
+                    + "Presione 'Iniciar' cuando esté listo para comenzar la simulación.",
+                    "Listo para Simular",
+                    JOptionPane.INFORMATION_MESSAGE);
         }
-        
-        // Mensaje
-        String accion = esNuevoEcosistema ? "creado" : "cargado";
-        JOptionPane.showMessageDialog(this,
-            "Ecosistema " + accion + ".\n" +
-            "Presione 'Iniciar' cuando esté listo para comenzar la simulación.",
-            "Listo para Simular",
-            JOptionPane.INFORMATION_MESSAGE);
     }
-}
 
-/**
- * Versión simplificada que asume que es un ecosistema nuevo
- * Para mantener compatibilidad con código existente
- */
-public void setControlador(EcosistemaControlador controlador) {
-    setControlador(controlador, true);
-    
-}
+    /**
+     * Versión simplificada que asume que es un ecosistema nuevo Para mantener compatibilidad con código existente
+     */
+    public void setControlador(EcosistemaControlador controlador) {
+        setControlador(controlador, true);
 
+    }
 
-/**
- * Carga la lista de ecosistemas guardados en el combo (SOLO NOMBRES)
- */
-private void cargarListaEcosistemas() {
-    cmbEcosistemasGuardados.removeAllItems();
-    
-    Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
-    
-    if (ecosistemas.isEmpty()) {
-        cmbEcosistemasGuardados.addItem("(No hay ecosistemas guardados)");
-        cmbEcosistemasGuardados.setEnabled(false);
-        btnCargarEcosistema.setEnabled(false);
-    } else {
-        cmbEcosistemasGuardados.setEnabled(true);
-        cmbEcosistemasGuardados.addItem("-- Seleccione un ecosistema --");
-        
-        // Agregar solo los NOMBRES de los ecosistemas
-        for (Map.Entry<String, String> entry : ecosistemas.entrySet()) {
-            cmbEcosistemasGuardados.addItem(entry.getValue()); // Solo el nombre
+    /**
+     * Carga la lista de ecosistemas guardados en el combo (SOLO NOMBRES)
+     */
+    private void cargarListaEcosistemas() {
+        cmbEcosistemasGuardados.removeAllItems();
+
+        Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
+
+        if (ecosistemas.isEmpty()) {
+            cmbEcosistemasGuardados.addItem("(No hay ecosistemas guardados)");
+            cmbEcosistemasGuardados.setEnabled(false);
+            btnCargarEcosistema.setEnabled(false);
+        } else {
+            cmbEcosistemasGuardados.setEnabled(true);
+            cmbEcosistemasGuardados.addItem("-- Seleccione un ecosistema --");
+
+            // Agregar solo los NOMBRES de los ecosistemas
+            for (Map.Entry<String, String> entry : ecosistemas.entrySet()) {
+                cmbEcosistemasGuardados.addItem(entry.getValue()); // Solo el nombre
+            }
+
+            // Listener para habilitar botón Cargar
+            cmbEcosistemasGuardados.addActionListener(e -> {
+                int index = cmbEcosistemasGuardados.getSelectedIndex();
+                btnCargarEcosistema.setEnabled(index > 0);
+            });
         }
-        
-        // Listener para habilitar botón Cargar
-        cmbEcosistemasGuardados.addActionListener(e -> {
-            int index = cmbEcosistemasGuardados.getSelectedIndex();
-            btnCargarEcosistema.setEnabled(index > 0);
-        });
     }
-}
 
     private void cargarEcosistemaSeleccionado() {
         int index = cmbEcosistemasGuardados.getSelectedIndex();
@@ -418,45 +418,45 @@ private void cargarListaEcosistemas() {
             pausarSimulacion();
         }
 
-            Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
-    String nombreArchivo = (String) ecosistemas.keySet().toArray()[index - 1];
-    
-    System.out.println("📂 Cargando ecosistema: " + nombreArchivo);
-    
-    // Cargar configuración
-    ConfiguracionEscenario config = GestorArchivos.cargarEcosistema(nombreArchivo);
-    
-    if (config == null) {
-        JOptionPane.showMessageDialog(this,
-            "Error al cargar el ecosistema.\n" +
-            "Es posible que el archivo esté corrupto o haya sido eliminado.",
-            "Error",
-            JOptionPane.ERROR_MESSAGE);
-        cargarListaEcosistemas(); // Refrescar lista
-        return;
-    }
-    
-    // Crear nuevo controlador con la configuración cargada
-    EcosistemaControlador nuevoControlador = new EcosistemaControlador();
-    
-    try {
-        // Crear ecosistema (pero NO guardarlo de nuevo)
-        nuevoControlador.crearEcosistema(config);
-        
-        nuevoControlador.poblarEcosistema();
-        
-        System.out.println("✅ Ecosistema cargado exitosamente (sin duplicar)");
-        
-        // Establecer controlador con false = NO es nuevo, NO actualizar lista
-        setControlador(nuevoControlador, false);
-        
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this,
-            "Error al crear el ecosistema: " + e.getMessage(),
-            "Error",
-            JOptionPane.ERROR_MESSAGE);
-        e.printStackTrace();
-    }
+        Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
+        String nombreArchivo = (String) ecosistemas.keySet().toArray()[index - 1];
+
+        System.out.println("📂 Cargando ecosistema: " + nombreArchivo);
+
+        // Cargar configuración
+        ConfiguracionEscenario config = GestorArchivos.cargarEcosistema(nombreArchivo);
+
+        if (config == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar el ecosistema.\n"
+                    + "Es posible que el archivo esté corrupto o haya sido eliminado.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            cargarListaEcosistemas(); // Refrescar lista
+            return;
+        }
+
+        // Crear nuevo controlador con la configuración cargada
+        EcosistemaControlador nuevoControlador = new EcosistemaControlador();
+
+        try {
+            // Crear ecosistema (pero NO guardarlo de nuevo)
+            nuevoControlador.crearEcosistema(config);
+
+            nuevoControlador.poblarEcosistema();
+
+            System.out.println("✅ Ecosistema cargado exitosamente (sin duplicar)");
+
+            // Establecer controlador con false = NO es nuevo, NO actualizar lista
+            setControlador(nuevoControlador, false);
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al crear el ecosistema: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }
 
     public void refrescarListaEcosistemas() {
@@ -488,8 +488,6 @@ private void cargarListaEcosistemas() {
     /**
      * Establece el controlador del ecosistema y prepara la simulación
      */
-
-
     /**
      * Inicia la simulación automática
      */
@@ -708,17 +706,52 @@ private void cargarListaEcosistemas() {
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
             return;
-
-            // Abrir formulario de reporte (cuando lo crees)
-            // frmReporte reporte = new frmReporte(this, true, controlador);
-            // reporte.setLocationRelativeTo(this);
-            // reporte.setVisible(true);
-            // Por ahora solo mostrar mensaje
         }
 
-        // Pausar simulación
+        // Verificar que la simulación haya avanzado al menos 1 turno
+        if (controlador.getEcosistema().getTurnoActual() == 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Debe ejecutar al menos un turno antes de generar el reporte.",
+                    "Advertencia",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Pausar simulación si está activa
         if (simulacionActiva) {
             pausarSimulacion();
+        }
+
+        try {
+            // Obtener datos del ecosistema
+            String nombreEscenario = controlador.getEcosistema().getTipoEscenario(); 
+            String extensionActiva = controlador.getEcosistema().getConfiguracion().getExtensionActiva();
+
+            // Generar reporte
+            Reporte reporte = ReporteControlador.generarReporte(nombreEscenario, extensionActiva);
+
+            if (reporte == null) {
+                JOptionPane.showMessageDialog(this,
+                        "No se pudo generar el reporte. Verifique el archivo estado_turnos.txt",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Obtener correo del usuario logueado
+            String correoUsuario = SesionUsuario.getInstance().getCorreoActual(); // ✅ CORRECTO
+
+            // Abrir ventana de reportes
+            frmReporte ventanaReporte = new frmReporte(reporte, correoUsuario);
+            ventanaReporte.setLocationRelativeTo(this);
+            ventanaReporte.setVisible(true);
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al generar reporte: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
         }
     }//GEN-LAST:event_btnVerReporteActionPerformed
 
