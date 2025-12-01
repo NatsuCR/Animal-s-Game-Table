@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- *
+ * 
  * @author aleja
  */
 public class GestorArchivos {
@@ -31,6 +31,7 @@ public class GestorArchivos {
     private static final String ARCHIVO_ESTADOS = CARPETA_ARCHIVOS + "/estado_turnos.txt";
     
     private static final String SEPARADOR = "###";
+    
     /**
      * Crea la carpeta de archivos si no existe
      */
@@ -134,7 +135,7 @@ public class GestorArchivos {
     
     // ==================== MÉTODOS PARA ECOSISTEMA ====================
     
-      /**
+    /**
      * Guarda una configuración de ecosistema en el archivo ecosistema.txt
      * Formato: identificador###Descripción completa###datos
      * Usa ### como separador para no confundir con el | de los datos
@@ -328,12 +329,12 @@ public class GestorArchivos {
     public static int contarEcosistemas() {
         return listarEcosistemas().size();
     }
-     
-   
+    
     // ==================== MÉTODOS PARA ESTADOS DE TURNOS ====================
     
     /**
      * Guarda el estado de un turno en el archivo
+     * NOTA: El EstadoTurno.toString() ahora incluye el nombre del escenario
      * @param estado Estado del turno a guardar
      * @return true si se guardó exitosamente
      */
@@ -342,7 +343,7 @@ public class GestorArchivos {
         crearArchivoSiNoExiste(ARCHIVO_ESTADOS);
         
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(ARCHIVO_ESTADOS, true))) {
-            writer.write(estado.toString());
+            writer.write(estado.toString());  // Ahora incluye el nombre del escenario
             writer.newLine();
             return true;
         } catch (IOException e) {
@@ -352,7 +353,7 @@ public class GestorArchivos {
     }
     
     /**
-     * Lee todos los estados de turnos del archivo
+     * Lee todos los estados de turnos del archivo (sin filtrar por escenario)
      * @return Lista de estados de turnos
      */
     public static List<EstadoTurno> leerEstadosTurnos() {
@@ -382,6 +383,52 @@ public class GestorArchivos {
     }
     
     /**
+     * NUEVO MÉTODO: Lee los estados de turnos filtrados por nombre de escenario
+     * Este es el método clave para que el análisis comparativo funcione correctamente
+     * @param nombreEscenario Nombre del escenario a filtrar (ej: "Equilibrado", "Depredadores Dominantes")
+     * @return Lista de estados del escenario especificado
+     */
+    public static List<EstadoTurno> leerEstadosTurnosPorEscenario(String nombreEscenario) {
+        List<EstadoTurno> estados = new ArrayList<>();
+        crearCarpetaSiNoExiste();
+        File archivo = new File(ARCHIVO_ESTADOS);
+        
+        if (!archivo.exists()) {
+            System.out.println("⚠ Archivo de estados no existe: " + ARCHIVO_ESTADOS);
+            return estados;
+        }
+        
+        try (BufferedReader reader = new BufferedReader(new FileReader(ARCHIVO_ESTADOS))) {
+            String linea;
+            int lineasLeidas = 0;
+            int lineasFiltradas = 0;
+            
+            while ((linea = reader.readLine()) != null) {
+                lineasLeidas++;
+                if (!linea.trim().isEmpty()) {
+                    EstadoTurno estado = EstadoTurno.fromString(linea);
+                    if (estado != null) {
+                        // Filtrar solo los estados del escenario solicitado
+                        if (estado.getNombreEscenario().equals(nombreEscenario)) {
+                            estados.add(estado);
+                            lineasFiltradas++;
+                        }
+                    }
+                }
+            }
+            
+            System.out.println("📊 Estadísticas de lectura:");
+            System.out.println("   - Líneas totales leídas: " + lineasLeidas);
+            System.out.println("   - Estados del escenario '" + nombreEscenario + "': " + lineasFiltradas);
+            
+        } catch (IOException e) {
+            System.err.println("Error al leer estados por escenario: " + e.getMessage());
+        }
+        
+        return estados;
+    }
+    
+    /**
      * Limpia el archivo de estados de turnos
      * Útil al iniciar una nueva simulación
      * @return true si se limpió exitosamente
@@ -397,11 +444,6 @@ public class GestorArchivos {
             return false;
         }
     }
-    
-    /**
-     * Limpia el archivo de ecosistema
-     * @return true si se limpió exitosamente
-     */
     
     /**
      * Obtiene las rutas de los archivos (útil para debugging)

@@ -8,12 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- *
+ * 
  * @author aleja
  */
 public class EstadoTurno {
     
     // Atributos
+    private String nombreEscenario;  // NUEVO: Nombre del escenario (Equilibrado, Depredadores Dominantes, etc)
     private int numeroTurno;
     private int cantidadPresas;
     private int cantidadDepredadores;
@@ -23,6 +24,18 @@ public class EstadoTurno {
     
     // Constructor
     public EstadoTurno(int numeroTurno) {
+        this.nombreEscenario = "Sin especificar";
+        this.numeroTurno = numeroTurno;
+        this.cantidadPresas = 0;
+        this.cantidadDepredadores = 0;
+        this.cantidadTerceraEspecie = 0;
+        this.celdasVacias = 0;
+        this.eventos = new ArrayList<>();
+    }
+    
+    // Constructor con nombre de escenario
+    public EstadoTurno(String nombreEscenario, int numeroTurno) {
+        this.nombreEscenario = nombreEscenario;
         this.numeroTurno = numeroTurno;
         this.cantidadPresas = 0;
         this.cantidadDepredadores = 0;
@@ -32,8 +45,9 @@ public class EstadoTurno {
     }
     
     // Constructor completo
-    public EstadoTurno(int numeroTurno, int cantidadPresas, int cantidadDepredadores,
+    public EstadoTurno(String nombreEscenario, int numeroTurno, int cantidadPresas, int cantidadDepredadores,
                        int cantidadTerceraEspecie, int celdasVacias) {
+        this.nombreEscenario = nombreEscenario;
         this.numeroTurno = numeroTurno;
         this.cantidadPresas = cantidadPresas;
         this.cantidadDepredadores = cantidadDepredadores;
@@ -104,12 +118,13 @@ public class EstadoTurno {
     
     /**
      * Convierte el estado a formato String para guardar en archivo
-     * Formato: turno|presas|depredadores|terceraEspecie|vacias|eventos
+     * Formato: escenario|turno|presas|depredadores|terceraEspecie|vacias|eventos
      * @return String con datos separados por |
      */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
+        sb.append(nombreEscenario).append("|");  // NUEVO: Incluir nombre del escenario
         sb.append(numeroTurno).append("|");
         sb.append(cantidadPresas).append("|");
         sb.append(cantidadDepredadores).append("|");
@@ -133,34 +148,61 @@ public class EstadoTurno {
     
     /**
      * Crea un EstadoTurno desde una línea de texto del archivo
+     * MODIFICADO: Ahora soporta tanto formato antiguo (6 campos) como nuevo (7 campos con escenario)
      * @param linea Línea con formato del toString()
      * @return EstadoTurno creado o null si hay error
      */
     public static EstadoTurno fromString(String linea) {
         try {
             String[] datos = linea.split("\\|");
-            if (datos.length != 6) {
+            
+            // Soportar formato nuevo con nombre de escenario (7 campos)
+            if (datos.length == 7) {
+                String escenario = datos[0];
+                int turno = Integer.parseInt(datos[1]);
+                int presas = Integer.parseInt(datos[2]);
+                int depredadores = Integer.parseInt(datos[3]);
+                int terceraEspecie = Integer.parseInt(datos[4]);
+                int vacias = Integer.parseInt(datos[5]);
+                
+                EstadoTurno estado = new EstadoTurno(escenario, turno, presas, depredadores, 
+                                                     terceraEspecie, vacias);
+                
+                // Parsear eventos
+                if (!datos[6].equals("SIN_EVENTOS")) {
+                    String[] eventos = datos[6].split(";");
+                    for (String evento : eventos) {
+                        estado.agregarEvento(evento);
+                    }
+                }
+                
+                return estado;
+            }
+            // Soportar formato antiguo sin nombre de escenario (6 campos) - para compatibilidad
+            else if (datos.length == 6) {
+                int turno = Integer.parseInt(datos[0]);
+                int presas = Integer.parseInt(datos[1]);
+                int depredadores = Integer.parseInt(datos[2]);
+                int terceraEspecie = Integer.parseInt(datos[3]);
+                int vacias = Integer.parseInt(datos[4]);
+                
+                EstadoTurno estado = new EstadoTurno("Sin especificar", turno, presas, depredadores, 
+                                                     terceraEspecie, vacias);
+                
+                // Parsear eventos
+                if (!datos[5].equals("SIN_EVENTOS")) {
+                    String[] eventos = datos[5].split(";");
+                    for (String evento : eventos) {
+                        estado.agregarEvento(evento);
+                    }
+                }
+                
+                return estado;
+            }
+            else {
+                System.err.println("Formato inválido. Se esperaban 6 o 7 campos, se encontraron: " + datos.length);
                 return null;
             }
-            
-            int turno = Integer.parseInt(datos[0]);
-            int presas = Integer.parseInt(datos[1]);
-            int depredadores = Integer.parseInt(datos[2]);
-            int terceraEspecie = Integer.parseInt(datos[3]);
-            int vacias = Integer.parseInt(datos[4]);
-            
-            EstadoTurno estado = new EstadoTurno(turno, presas, depredadores, 
-                                                 terceraEspecie, vacias);
-            
-            // Parsear eventos
-            if (!datos[5].equals("SIN_EVENTOS")) {
-                String[] eventos = datos[5].split(";");
-                for (String evento : eventos) {
-                    estado.agregarEvento(evento);
-                }
-            }
-            
-            return estado;
         } catch (Exception e) {
             System.err.println("Error al parsear estado turno: " + e.getMessage());
             return null;
@@ -173,20 +215,28 @@ public class EstadoTurno {
      */
     public String getResumen() {
         return String.format(
-            "=== TURNO %d ===\n" +
+            "=== TURNO %d - %s ===\n" +
             "Presas: %d\n" +
             "Depredadores: %d\n" +
             "Tercera Especie: %d\n" +
             "Celdas vacías: %d\n" +
             "Ocupación: %.1f%%\n" +
             "Eventos: %d",
-            numeroTurno, cantidadPresas, cantidadDepredadores,
+            numeroTurno, nombreEscenario, cantidadPresas, cantidadDepredadores,
             cantidadTerceraEspecie, celdasVacias, getPorcentajeOcupacion(),
             eventos.size()
         );
     }
     
     // Getters y Setters
+    
+    public String getNombreEscenario() {
+        return nombreEscenario;
+    }
+    
+    public void setNombreEscenario(String nombreEscenario) {
+        this.nombreEscenario = nombreEscenario;
+    }
     
     public int getNumeroTurno() {
         return numeroTurno;

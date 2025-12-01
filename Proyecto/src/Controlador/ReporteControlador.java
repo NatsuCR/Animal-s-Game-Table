@@ -155,22 +155,50 @@ public class ReporteControlador {
     
     /**
      * Formatea el texto de extinción para mostrar en TextField
+     * CORRECCIÓN: Solo muestra extinción si cantidadFinal == 0
      * @param reporte Objeto Reporte
      * @return String formateado
      */
     public static String obtenerTextoExtincion(Reporte reporte) {
         List<String> extinciones = new ArrayList<>();
         
-        if (reporte.getTurnoExtincionPresas() != -1) {
-            extinciones.add("Presas: T" + reporte.getTurnoExtincionPresas());
+        // Solo mostrar extinción si la cantidad FINAL es 0
+        // Esto evita mostrar extinciones de especies que se recuperaron
+        
+        if (reporte.getCantidadFinalPresas() == 0) {
+            int turno = reporte.getTurnoExtincionPresas();
+            if (turno != -1 && turno <= reporte.getTotalTurnos()) {
+                extinciones.add("Presas: T" + turno);
+            } else {
+                System.err.println("⚠️ BUG: Presas extintas pero turno inválido: " + turno);
+            }
+        } else if (reporte.getTurnoExtincionPresas() != -1) {
+            System.err.println("⚠️ BUG: turnoExtincionPresas = " + reporte.getTurnoExtincionPresas() + 
+                               " pero hay " + reporte.getCantidadFinalPresas() + " presas VIVAS");
         }
         
-        if (reporte.getTurnoExtincionDepredadores() != -1) {
-            extinciones.add("Depredadores: T" + reporte.getTurnoExtincionDepredadores());
+        if (reporte.getCantidadFinalDepredadores() == 0) {
+            int turno = reporte.getTurnoExtincionDepredadores();
+            if (turno != -1 && turno <= reporte.getTotalTurnos()) {
+                extinciones.add("Depredadores: T" + turno);
+            } else {
+                System.err.println("⚠️ BUG: Depredadores extintos pero turno inválido: " + turno);
+            }
+        } else if (reporte.getTurnoExtincionDepredadores() != -1) {
+            System.err.println("⚠️ BUG: turnoExtincionDepredadores = " + reporte.getTurnoExtincionDepredadores() + 
+                               " pero hay " + reporte.getCantidadFinalDepredadores() + " depredadores VIVOS");
         }
         
-        if (reporte.getTurnoExtincionTerceraEspecie() != -1) {
-            extinciones.add("Carroñeros: T" + reporte.getTurnoExtincionTerceraEspecie());
+        if (reporte.getCantidadFinalTerceraEspecie() == 0) {
+            int turno = reporte.getTurnoExtincionTerceraEspecie();
+            if (turno != -1 && turno <= reporte.getTotalTurnos()) {
+                extinciones.add("Carroñeros: T" + turno);
+            } else {
+                System.err.println("⚠️ BUG: Carroñeros extintos pero turno inválido: " + turno);
+            }
+        } else if (reporte.getTurnoExtincionTerceraEspecie() != -1) {
+            System.err.println("⚠️ BUG: turnoExtincionTerceraEspecie = " + reporte.getTurnoExtincionTerceraEspecie() + 
+                               " pero hay " + reporte.getCantidadFinalTerceraEspecie() + " carroñeros VIVOS");
         }
         
         if (extinciones.isEmpty()) {

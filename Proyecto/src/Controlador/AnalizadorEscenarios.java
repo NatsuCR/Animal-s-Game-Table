@@ -9,20 +9,24 @@ import Datos.GestorArchivos;
 import java.util.*;
 
 /**
- *
  * @author aleja
  */
 public class AnalizadorEscenarios {
     
     /**
      * Analiza un escenario completo y calcula todas sus métricas
+     * MODIFICADO: Ahora usa leerEstadosTurnosPorEscenario para filtrar
      */
     public static MetricasEscenario analizarEscenario(String nombreEscenario) {
-        List<EstadoTurno> estados = GestorArchivos.leerEstadosTurnos();
+        // CAMBIO CLAVE: Ahora filtra por nombre de escenario
+        List<EstadoTurno> estados = GestorArchivos.leerEstadosTurnosPorEscenario(nombreEscenario);
         
         if (estados.isEmpty()) {
+            System.out.println("⚠ No se encontraron estados para el escenario: " + nombreEscenario);
             return null;
         }
+        
+        System.out.println("✓ Analizando escenario '" + nombreEscenario + "' con " + estados.size() + " turnos");
         
         MetricasEscenario metricas = new MetricasEscenario(nombreEscenario);
         

@@ -4,20 +4,16 @@
  */
 package Datos;
 
-/**
- *
- * @author jarav
- */
-
 import Modelo.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
 /**
- * Clase de utilidades para gestionar operaciones del Ecosistema
- * Métodos auxiliares y de búsqueda
+ * 
+ * @author jarav
  */
+
 public class GestorEcosistema {
     
     /**
@@ -198,11 +194,14 @@ public class GestorEcosistema {
     
     /**
      * Guarda el estado actual del ecosistema en el historial
+     * MODIFICADO: Ahora incluye el nombre del escenario
      */
     public static void guardarEstadoActual(Ecosistema ecosistema) {
         int celdasVacias = contarCeldasVacias(ecosistema);
         
+        // CAMBIO CLAVE: Usar constructor con nombreEscenario
         EstadoTurno estado = new EstadoTurno(
+            ecosistema.getTipoEscenario(),  // Nombre del escenario
             ecosistema.getTurnoActual(),
             ecosistema.getPresas().size(),
             ecosistema.getDepredadores().size(),
@@ -217,7 +216,7 @@ public class GestorEcosistema {
         
         ecosistema.getHistorialTurnos().add(estado);
         
-        // También guardar en archivo
+        // También guardar en archivo (ahora con nombre de escenario)
         GestorArchivos.guardarEstadoTurno(estado);
     }
 }
