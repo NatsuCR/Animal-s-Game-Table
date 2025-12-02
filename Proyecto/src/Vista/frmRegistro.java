@@ -54,7 +54,7 @@ public class frmRegistro extends javax.swing.JDialog {
     private void limpiarCampos() {
         txtCedula.setText("");
         txtNombre.setText("");
-        dateChooserCombo1.setSelectedDate(null);
+        txtDateChooser.setSelectedDate(null);
         btgGenero.clearSelection();
         txtContraseña.setText("");
         txtCorreo.setText("");
@@ -83,7 +83,9 @@ public class frmRegistro extends javax.swing.JDialog {
         jLabel7 = new javax.swing.JLabel();
         txtCorreo = new javax.swing.JTextField();
         btnGuardar = new javax.swing.JButton();
-        dateChooserCombo1 = new datechooser.beans.DateChooserCombo();
+        txtDateChooser = new datechooser.beans.DateChooserCombo();
+        lblHombreIcon = new javax.swing.JLabel();
+        lblMujerIcon = new javax.swing.JLabel();
         pnlBanner = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         mnbOpciones = new javax.swing.JMenuBar();
@@ -92,68 +94,83 @@ public class frmRegistro extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        pnlPrincipal.setBackground(new java.awt.Color(0, 102, 0));
+        pnlPrincipal.setBackground(new java.awt.Color(51, 51, 255));
 
-        pnlOpciones.setBackground(new java.awt.Color(0, 153, 51));
+        pnlOpciones.setBackground(new java.awt.Color(0, 0, 255));
         pnlOpciones.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlOpciones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Nombre");
+        pnlOpciones.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, -1, -1));
 
         txtNombre.setBackground(new java.awt.Color(255, 255, 255));
         txtNombre.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 60, 155, -1));
 
         jLabel3.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Cedula");
+        pnlOpciones.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 21, -1, -1));
 
         txtCedula.setBackground(new java.awt.Color(255, 255, 255));
         txtCedula.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(txtCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 56, 160, -1));
 
         jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Fecha de Nacimiento");
+        pnlOpciones.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 20, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Genero");
+        pnlOpciones.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(25, 106, -1, -1));
 
-        rbnHombre.setBackground(new java.awt.Color(255, 255, 255));
+        rbnHombre.setBackground(new java.awt.Color(51, 51, 51));
         btgGenero.add(rbnHombre);
-        rbnHombre.setForeground(new java.awt.Color(0, 0, 0));
+        rbnHombre.setForeground(new java.awt.Color(255, 255, 255));
         rbnHombre.setText("Hombre");
+        pnlOpciones.add(rbnHombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, -1, -1));
 
-        rbnMujer.setBackground(new java.awt.Color(255, 255, 255));
+        rbnMujer.setBackground(new java.awt.Color(51, 51, 51));
         btgGenero.add(rbnMujer);
-        rbnMujer.setForeground(new java.awt.Color(0, 0, 0));
+        rbnMujer.setForeground(new java.awt.Color(255, 255, 255));
         rbnMujer.setText("Mujer");
+        pnlOpciones.add(rbnMujer, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 130, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Contraseña");
+        pnlOpciones.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 100, -1, -1));
 
         txtContraseña.setBackground(new java.awt.Color(255, 255, 255));
         txtContraseña.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(txtContraseña, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 140, 160, -1));
 
         jLabel7.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("Correo");
+        pnlOpciones.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 110, -1, -1));
 
         txtCorreo.setBackground(new java.awt.Color(255, 255, 255));
         txtCorreo.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 140, 200, -1));
 
         btnGuardar.setBackground(new java.awt.Color(255, 255, 255));
-        btnGuardar.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnGuardar.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         btnGuardar.setForeground(new java.awt.Color(0, 0, 0));
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/guardar.png"))); // NOI18N
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarActionPerformed(evt);
             }
         });
+        pnlOpciones.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 210, -1, -1));
 
-        dateChooserCombo1.setCurrentView(new datechooser.view.appearance.AppearancesList("Swing",
+        txtDateChooser.setCurrentView(new datechooser.view.appearance.AppearancesList("Swing",
             new datechooser.view.appearance.ViewAppearance("custom",
                 new datechooser.view.appearance.swing.SwingCellAppearance(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12),
                     new java.awt.Color(187, 187, 187),
@@ -194,81 +211,21 @@ public class frmRegistro extends javax.swing.JDialog {
                 (datechooser.view.BackRenderer)null,
                 false,
                 true)));
-    dateChooserCombo1.setCalendarBackground(new java.awt.Color(255, 255, 255));
-    dateChooserCombo1.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+    txtDateChooser.setCalendarBackground(new java.awt.Color(255, 255, 255));
+    txtDateChooser.setFieldFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+    pnlOpciones.add(txtDateChooser, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 60, 200, -1));
 
-    javax.swing.GroupLayout pnlOpcionesLayout = new javax.swing.GroupLayout(pnlOpciones);
-    pnlOpciones.setLayout(pnlOpcionesLayout);
-    pnlOpcionesLayout.setHorizontalGroup(
-        pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(pnlOpcionesLayout.createSequentialGroup()
-            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnlOpcionesLayout.createSequentialGroup()
-                    .addGap(23, 23, 23)
-                    .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(pnlOpcionesLayout.createSequentialGroup()
-                            .addComponent(rbnHombre)
-                            .addGap(18, 18, 18)
-                            .addComponent(rbnMujer))
-                        .addComponent(jLabel3)
-                        .addComponent(txtCedula, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel5))
-                    .addGap(30, 30, 30)
-                    .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtContraseña, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(jLabel6))
-                    .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(pnlOpcionesLayout.createSequentialGroup()
-                            .addGap(37, 37, 37)
-                            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jLabel7)
-                                .addComponent(jLabel4)
-                                .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(pnlOpcionesLayout.createSequentialGroup()
-                            .addGap(26, 26, 26)
-                            .addComponent(dateChooserCombo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGroup(pnlOpcionesLayout.createSequentialGroup()
-                    .addGap(240, 240, 240)
-                    .addComponent(btnGuardar)))
-            .addContainerGap(21, Short.MAX_VALUE))
-    );
-    pnlOpcionesLayout.setVerticalGroup(
-        pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(pnlOpcionesLayout.createSequentialGroup()
-            .addGap(19, 19, 19)
-            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(jLabel3)
-                .addComponent(jLabel2)
-                .addComponent(jLabel4))
-            .addGap(18, 18, 18)
-            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtCedula, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addComponent(dateChooserCombo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(28, 28, 28)
-            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(jLabel5)
-                .addComponent(jLabel6)
-                .addComponent(jLabel7))
-            .addGap(18, 18, 18)
-            .addGroup(pnlOpcionesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(rbnMujer)
-                .addComponent(rbnHombre)
-                .addComponent(txtContraseña, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGap(36, 36, 36)
-            .addComponent(btnGuardar)
-            .addContainerGap(36, Short.MAX_VALUE))
-    );
+    lblHombreIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/hombre.png"))); // NOI18N
+    pnlOpciones.add(lblHombreIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, -1, -1));
 
-    pnlBanner.setBackground(new java.awt.Color(255, 255, 255));
+    lblMujerIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/mujer.png"))); // NOI18N
+    pnlOpciones.add(lblMujerIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 120, -1, -1));
+
+    pnlBanner.setBackground(new java.awt.Color(0, 0, 255));
 
     jLabel1.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
-    jLabel1.setForeground(new java.awt.Color(0, 0, 0));
+    jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+    jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/registro.png"))); // NOI18N
     jLabel1.setText("Registro de Usuarios");
 
     javax.swing.GroupLayout pnlBannerLayout = new javax.swing.GroupLayout(pnlBanner);
@@ -285,7 +242,7 @@ public class frmRegistro extends javax.swing.JDialog {
         .addGroup(pnlBannerLayout.createSequentialGroup()
             .addGap(14, 14, 14)
             .addComponent(jLabel1)
-            .addContainerGap(14, Short.MAX_VALUE))
+            .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
     );
 
     javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
@@ -293,19 +250,19 @@ public class frmRegistro extends javax.swing.JDialog {
     pnlPrincipalLayout.setHorizontalGroup(
         pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
         .addGroup(pnlPrincipalLayout.createSequentialGroup()
-            .addContainerGap()
+            .addGap(6, 6, 6)
             .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(pnlBanner, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addContainerGap())
+                .addComponent(pnlBanner, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                    .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 633, Short.MAX_VALUE)
+                    .addContainerGap())))
     );
     pnlPrincipalLayout.setVerticalGroup(
         pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrincipalLayout.createSequentialGroup()
-            .addContainerGap()
+        .addGroup(pnlPrincipalLayout.createSequentialGroup()
             .addComponent(pnlBanner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-            .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
             .addContainerGap())
     );
 
@@ -350,8 +307,8 @@ public class frmRegistro extends javax.swing.JDialog {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-        registro.registrarUsuario(txtCedula, txtNombre, dateChooserCombo1, rbnHombre, rbnMujer, txtContraseña, txtCorreo);
-        registro.limpiarCampos(txtCedula, txtNombre, dateChooserCombo1, rbnHombre, rbnMujer, txtContraseña, txtCorreo);
+        registro.registrarUsuario(txtCedula, txtNombre, txtDateChooser, rbnHombre, rbnMujer, txtContraseña, txtCorreo);
+        registro.limpiarCampos(txtCedula, txtNombre, txtDateChooser, rbnHombre, rbnMujer, txtContraseña, txtCorreo);
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void mnuSalirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuSalirMouseClicked
@@ -371,7 +328,6 @@ public class frmRegistro extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup btgGenero;
     private javax.swing.JButton btnGuardar;
-    private datechooser.beans.DateChooserCombo dateChooserCombo1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -379,6 +335,8 @@ public class frmRegistro extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel lblHombreIcon;
+    private javax.swing.JLabel lblMujerIcon;
     private javax.swing.JMenuBar mnbOpciones;
     private javax.swing.JMenu mnuSalir;
     private javax.swing.JMenu mnuVolver;
@@ -390,6 +348,7 @@ public class frmRegistro extends javax.swing.JDialog {
     private javax.swing.JTextField txtCedula;
     private javax.swing.JPasswordField txtContraseña;
     private javax.swing.JTextField txtCorreo;
+    private datechooser.beans.DateChooserCombo txtDateChooser;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }

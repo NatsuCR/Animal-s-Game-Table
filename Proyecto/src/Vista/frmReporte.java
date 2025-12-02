@@ -31,8 +31,9 @@ public class frmReporte extends javax.swing.JFrame {
 
         initComponents();
         configurarVentana();
-        cargarDatos();
+
         crearGraficos();
+        totalTurnos();
     }
 
     /**
@@ -45,48 +46,44 @@ public class frmReporte extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlPrincipal = new javax.swing.JPanel();
+        pnlBanner = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
+        pnlEstadisticas = new javax.swing.JPanel();
+        lblTituloPoblacion = new javax.swing.JLabel();
+        pnlGraficoPoblacion = new javax.swing.JPanel();
+        lblTituloGraficoOcupacion = new javax.swing.JLabel();
+        pnlGraficoOcupacion = new javax.swing.JPanel();
         lblTituloTurnos = new javax.swing.JLabel();
-        spnTotalTurnos = new javax.swing.JSpinner();
         lblTituloExtincion = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtExtincion = new javax.swing.JTextPane();
         lblTituloOcupacion = new javax.swing.JLabel();
         lblOcupacionValor = new javax.swing.JLabel();
-        lblTituloPoblacion = new javax.swing.JLabel();
-        pnlGraficoPoblacion = new javax.swing.JPanel();
-        lblTituloGraficoOcupacion = new javax.swing.JLabel();
-        pnlGraficoOcupacion = new javax.swing.JPanel();
         btnGenerarPDF = new javax.swing.JButton();
         btnCerrar = new javax.swing.JButton();
+        lblTurnos = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Reporte de Simulación");
 
         pnlPrincipal.setBackground(new java.awt.Color(240, 240, 240));
+        pnlPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        pnlBanner.setBackground(new java.awt.Color(0, 0, 102));
+        pnlBanner.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(0, 102, 51));
+        lblTitulo.setForeground(new java.awt.Color(0, 255, 255));
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/reporte.png"))); // NOI18N
         lblTitulo.setText("REPORTE DE SIMULACIÓN");
+        pnlBanner.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 10, -1, -1));
 
-        lblTituloTurnos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTituloTurnos.setText("Total de Turnos Ejecutados:");
+        pnlPrincipal.add(pnlBanner, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, 670, 60));
 
-        spnTotalTurnos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-
-        lblTituloExtincion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTituloExtincion.setText("Extinción de Especies:");
-
-        jScrollPane1.setViewportView(txtExtincion);
-
-        lblTituloOcupacion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTituloOcupacion.setText("Porcentaje de Ocupación Final:");
-
-        lblOcupacionValor.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblOcupacionValor.setForeground(new java.awt.Color(0, 153, 0));
-        lblOcupacionValor.setText("0.0%");
+        pnlEstadisticas.setBackground(new java.awt.Color(0, 0, 153));
 
         lblTituloPoblacion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTituloPoblacion.setForeground(new java.awt.Color(255, 255, 255));
         lblTituloPoblacion.setText("Población Final por Especie:");
 
         pnlGraficoPoblacion.setBackground(new java.awt.Color(255, 255, 255));
@@ -104,6 +101,7 @@ public class frmReporte extends javax.swing.JFrame {
         );
 
         lblTituloGraficoOcupacion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTituloGraficoOcupacion.setForeground(new java.awt.Color(255, 255, 255));
         lblTituloGraficoOcupacion.setText("Ocupación del Ecosistema:");
 
         pnlGraficoOcupacion.setBackground(new java.awt.Color(255, 255, 255));
@@ -120,9 +118,30 @@ public class frmReporte extends javax.swing.JFrame {
             .addGap(0, 298, Short.MAX_VALUE)
         );
 
+        lblTituloTurnos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTituloTurnos.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloTurnos.setText("Total de Turnos Ejecutados:");
+
+        lblTituloExtincion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTituloExtincion.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloExtincion.setText("Extinción de Especies:");
+
+        txtExtincion.setEditable(false);
+        txtExtincion.setBackground(new java.awt.Color(255, 255, 255));
+        jScrollPane1.setViewportView(txtExtincion);
+
+        lblTituloOcupacion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTituloOcupacion.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloOcupacion.setText("Porcentaje de Ocupación Final:");
+
+        lblOcupacionValor.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblOcupacionValor.setForeground(new java.awt.Color(0, 153, 0));
+        lblOcupacionValor.setText("0.0%");
+
         btnGenerarPDF.setBackground(new java.awt.Color(0, 153, 51));
-        btnGenerarPDF.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGenerarPDF.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         btnGenerarPDF.setForeground(new java.awt.Color(255, 255, 255));
+        btnGenerarPDF.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/Icono pdf.png"))); // NOI18N
         btnGenerarPDF.setText("Generar y Enviar PDF");
         btnGenerarPDF.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -130,90 +149,111 @@ public class frmReporte extends javax.swing.JFrame {
             }
         });
 
-        btnCerrar.setBackground(new java.awt.Color(102, 102, 102));
-        btnCerrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCerrar.setBackground(new java.awt.Color(204, 0, 0));
+        btnCerrar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         btnCerrar.setForeground(new java.awt.Color(255, 255, 255));
-        btnCerrar.setText("Cerrar");
+        btnCerrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/volver.png"))); // NOI18N
+        btnCerrar.setText("Volver");
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCerrarActionPerformed(evt);
             }
         });
 
-        javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
-        pnlPrincipal.setLayout(pnlPrincipalLayout);
-        pnlPrincipalLayout.setHorizontalGroup(
-            pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblTitulo)
-                            .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(lblTituloTurnos)
-                                .addComponent(spnTotalTurnos, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(lblTituloExtincion)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 250, Short.MAX_VALUE)
-                                .addComponent(lblTituloOcupacion)
-                                .addComponent(lblOcupacionValor, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(btnGenerarPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTituloPoblacion)
-                    .addComponent(pnlGraficoPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTituloGraficoOcupacion)
-                    .addComponent(pnlGraficoOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(18, Short.MAX_VALUE))
-        );
-        pnlPrincipalLayout.setVerticalGroup(
-            pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(lblTitulo)
-                        .addGap(30, 30, 30)
+        lblTurnos.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        lblTurnos.setForeground(new java.awt.Color(255, 255, 255));
+        lblTurnos.setText("jLabel1");
+
+        javax.swing.GroupLayout pnlEstadisticasLayout = new javax.swing.GroupLayout(pnlEstadisticas);
+        pnlEstadisticas.setLayout(pnlEstadisticasLayout);
+        pnlEstadisticasLayout.setHorizontalGroup(
+            pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(lblTituloTurnos)
+                        .addGap(48, 48, 48))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createSequentialGroup()
+                                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                                        .addGap(47, 47, 47)
+                                        .addComponent(lblTituloExtincion)))
+                                .addGap(18, 18, 18))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createSequentialGroup()
+                                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addComponent(btnGenerarPDF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnCerrar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(lblTituloOcupacion))
+                                .addGap(32, 32, 32))))
+                    .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                        .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                                .addGap(97, 97, 97)
+                                .addComponent(lblTurnos))
+                            .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                                .addGap(101, 101, 101)
+                                .addComponent(lblOcupacionValor)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(pnlGraficoPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblTituloPoblacion))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblTituloGraficoOcupacion)
+                        .addComponent(pnlGraficoOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
+        );
+        pnlEstadisticasLayout.setVerticalGroup(
+            pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTituloPoblacion)
+                    .addComponent(lblTituloTurnos))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEstadisticasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                        .addComponent(pnlGraficoPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(spnTotalTurnos, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
+                        .addComponent(lblTituloGraficoOcupacion)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(pnlGraficoOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlEstadisticasLayout.createSequentialGroup()
+                        .addComponent(lblTurnos)
+                        .addGap(18, 18, 18)
                         .addComponent(lblTituloExtincion)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
+                        .addGap(18, 18, 18)
                         .addComponent(lblTituloOcupacion)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(lblOcupacionValor, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnGenerarPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(lblTituloPoblacion)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlGraficoPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
-                        .addComponent(lblTituloGraficoOcupacion)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlGraficoOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(15, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addComponent(btnGenerarPDF)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
+
+        pnlPrincipal.add(pnlEstadisticas, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 65, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -223,33 +263,33 @@ public class frmReporte extends javax.swing.JFrame {
         try {
             // 1. Generar PDF
             String rutaPDF = GeneradorPDF.generarReportePDF(reporte, panelGraficoPoblacion, panelGraficoOcupacion);
-            
+
             if (rutaPDF != null) {
                 JOptionPane.showMessageDialog(this,
-                    "PDF generado exitosamente",
-                    "Éxito",
-                    JOptionPane.INFORMATION_MESSAGE);
-                
+                        "PDF generado exitosamente",
+                        "Éxito",
+                        JOptionPane.INFORMATION_MESSAGE);
+
                 // 2. Enviar email
                 boolean enviado = EnviarEmail.enviarReportePorEmail(correoUsuario, rutaPDF, reporte);
-                
+
                 if (enviado) {
                     JOptionPane.showMessageDialog(this,
-                        "Reporte enviado a: " + correoUsuario,
-                        "Email Enviado",
-                        JOptionPane.INFORMATION_MESSAGE);
+                            "Reporte enviado a: " + correoUsuario,
+                            "Email Enviado",
+                            JOptionPane.INFORMATION_MESSAGE);
                 } else {
                     JOptionPane.showMessageDialog(this,
-                        "PDF generado pero no se pudo enviar el email",
-                        "Advertencia",
-                        JOptionPane.WARNING_MESSAGE);
+                            "PDF generado pero no se pudo enviar el email",
+                            "Advertencia",
+                            JOptionPane.WARNING_MESSAGE);
                 }
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
-                "Error al generar reporte: " + e.getMessage(),
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
+                    "Error al generar reporte: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }//GEN-LAST:event_btnGenerarPDFActionPerformed
@@ -263,30 +303,23 @@ public class frmReporte extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
     }
-    
-    /**
-     * Carga los datos del reporte en los componentes
-     */
-    private void cargarDatos() {
-        // 1. Spinner con total de turnos
-        SpinnerNumberModel modeloSpinner = new SpinnerNumberModel(
-            reporte.getTotalTurnos(), // valor actual
-            0,                         // mínimo
-            reporte.getTotalTurnos(), // máximo
-            1                          // paso
-        );
-        spnTotalTurnos.setModel(modeloSpinner);
-        spnTotalTurnos.setEnabled(false); // Solo lectura
-        
-        // 2. TextField con turnos de extinción
+
+
+
+    private void totalTurnos() {
+        int turnos = 0;
+        turnos = reporte.getTotalTurnos();
+        lblTurnos.setText("Turnos: " + " " + turnos);
+
         txtExtincion.setText(ReporteControlador.obtenerTextoExtincion(reporte));
         txtExtincion.setEditable(false);
-        
+
         // 3. Label con porcentaje de ocupación
         DecimalFormat df = new DecimalFormat("#.##");
         lblOcupacionValor.setText(df.format(reporte.getPorcentajeOcupacionFinal()) + "%");
+
     }
-    
+
     /**
      * Crea los gráficos de pastel con JFreeChart
      */
@@ -297,7 +330,7 @@ public class frmReporte extends javax.swing.JFrame {
         panelGraficoPoblacion.setPreferredSize(new Dimension(400, 300));
         pnlGraficoPoblacion.setLayout(new BorderLayout());
         pnlGraficoPoblacion.add(panelGraficoPoblacion, BorderLayout.CENTER);
-        
+
         // 2. Gráfico de Ocupación del Ecosistema
         JFreeChart graficoOcupacion = crearGraficoOcupacion();
         panelGraficoOcupacion = new ChartPanel(graficoOcupacion);
@@ -305,80 +338,80 @@ public class frmReporte extends javax.swing.JFrame {
         pnlGraficoOcupacion.setLayout(new BorderLayout());
         pnlGraficoOcupacion.add(panelGraficoOcupacion, BorderLayout.CENTER);
     }
-    
+
     /**
      * Crea el gráfico de pastel de población final
      */
     private JFreeChart crearGraficoPoblacion() {
         DefaultPieDataset dataset = new DefaultPieDataset();
-        
+
         // Agregar datos solo si hay población
         if (reporte.getCantidadFinalPresas() > 0) {
-            dataset.setValue("Presas (" + reporte.getCantidadFinalPresas() + ")", 
-                           reporte.getCantidadFinalPresas());
+            dataset.setValue("Presas (" + reporte.getCantidadFinalPresas() + ")",
+                    reporte.getCantidadFinalPresas());
         }
-        
+
         if (reporte.getCantidadFinalDepredadores() > 0) {
-            dataset.setValue("Depredadores (" + reporte.getCantidadFinalDepredadores() + ")", 
-                           reporte.getCantidadFinalDepredadores());
+            dataset.setValue("Depredadores (" + reporte.getCantidadFinalDepredadores() + ")",
+                    reporte.getCantidadFinalDepredadores());
         }
-        
+
         if (reporte.getCantidadFinalTerceraEspecie() > 0) {
-            dataset.setValue("Carroñeros (" + reporte.getCantidadFinalTerceraEspecie() + ")", 
-                           reporte.getCantidadFinalTerceraEspecie());
+            dataset.setValue("Carroñeros (" + reporte.getCantidadFinalTerceraEspecie() + ")",
+                    reporte.getCantidadFinalTerceraEspecie());
         }
-        
+
         // Si todas están extintas, mostrar mensaje
         if (dataset.getItemCount() == 0) {
             dataset.setValue("Todas extintas", 1);
         }
-        
+
         JFreeChart chart = ChartFactory.createPieChart(
-            "Población Final",  // título
-            dataset,            // datos
-            true,              // leyenda
-            true,              // tooltips
-            false              // URLs
+                "Población Final", // título
+                dataset, // datos
+                true, // leyenda
+                true, // tooltips
+                false // URLs
         );
-        
+
         // Personalizar colores
         PiePlot plot = (PiePlot) chart.getPlot();
-        plot.setSectionPaint("Presas (" + reporte.getCantidadFinalPresas() + ")", 
-                            new Color(76, 175, 80));  // Verde
-        plot.setSectionPaint("Depredadores (" + reporte.getCantidadFinalDepredadores() + ")", 
-                            new Color(244, 67, 54));  // Rojo
-        plot.setSectionPaint("Carroñeros (" + reporte.getCantidadFinalTerceraEspecie() + ")", 
-                            new Color(255, 152, 0));  // Naranja
+        plot.setSectionPaint("Presas (" + reporte.getCantidadFinalPresas() + ")",
+                new Color(76, 175, 80));  // Verde
+        plot.setSectionPaint("Depredadores (" + reporte.getCantidadFinalDepredadores() + ")",
+                new Color(244, 67, 54));  // Rojo
+        plot.setSectionPaint("Carroñeros (" + reporte.getCantidadFinalTerceraEspecie() + ")",
+                new Color(255, 152, 0));  // Naranja
         plot.setSectionPaint("Todas extintas", Color.GRAY);
-        
+
         return chart;
     }
-    
+
     /**
      * Crea el gráfico de pastel de ocupación del ecosistema
      */
     private JFreeChart crearGraficoOcupacion() {
         DefaultPieDataset dataset = new DefaultPieDataset();
-        
+
         int ocupadas = reporte.getDatosGraficoOcupacion().get("Ocupadas");
         int vacias = reporte.getDatosGraficoOcupacion().get("Vacías");
-        
+
         dataset.setValue("Ocupadas (" + ocupadas + "/100)", ocupadas);
         dataset.setValue("Vacías (" + vacias + "/100)", vacias);
-        
+
         JFreeChart chart = ChartFactory.createPieChart(
-            "Ocupación del Ecosistema",
-            dataset,
-            true,
-            true,
-            false
+                "Ocupación del Ecosistema",
+                dataset,
+                true,
+                true,
+                false
         );
-        
+
         // Personalizar colores
         PiePlot plot = (PiePlot) chart.getPlot();
         plot.setSectionPaint("Ocupadas (" + ocupadas + "/100)", new Color(33, 150, 243)); // Azul
         plot.setSectionPaint("Vacías (" + vacias + "/100)", new Color(200, 200, 200));    // Gris
-        
+
         return chart;
     }
 
@@ -393,10 +426,12 @@ public class frmReporte extends javax.swing.JFrame {
     private javax.swing.JLabel lblTituloOcupacion;
     private javax.swing.JLabel lblTituloPoblacion;
     private javax.swing.JLabel lblTituloTurnos;
+    private javax.swing.JLabel lblTurnos;
+    private javax.swing.JPanel pnlBanner;
+    private javax.swing.JPanel pnlEstadisticas;
     private javax.swing.JPanel pnlGraficoOcupacion;
     private javax.swing.JPanel pnlGraficoPoblacion;
     private javax.swing.JPanel pnlPrincipal;
-    private javax.swing.JSpinner spnTotalTurnos;
     private javax.swing.JTextPane txtExtincion;
     // End of variables declaration//GEN-END:variables
 }

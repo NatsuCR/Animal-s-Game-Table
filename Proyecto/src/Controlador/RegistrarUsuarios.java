@@ -115,14 +115,17 @@ public class RegistrarUsuarios {
         );
 
         // 9. Verificar resultado
-        if (resultado.equals("OK")) {
+        if (resultado.equals("OK"))
+        
+        {
+            
             JOptionPane.showMessageDialog(null,
                     "Usuario registrado exitosamente"
                     + "Ahora puede iniciar sesión con su cédula y contraseña",
                     "Registro Exitoso",
                     JOptionPane.INFORMATION_MESSAGE);
             return true;
-
+            
         } else {
             // Mostrar mensaje de error
             JOptionPane.showMessageDialog(null,
@@ -147,6 +150,8 @@ public class RegistrarUsuarios {
             return "Femenino";
         }
         return null;
+    
+        
     }
 
     /**

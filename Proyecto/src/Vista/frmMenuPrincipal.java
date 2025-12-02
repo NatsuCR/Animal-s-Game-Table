@@ -63,7 +63,6 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         lblInfoPresas = new javax.swing.JLabel();
         lblInfoDepredadores = new javax.swing.JLabel();
         lblInfoCarroneros = new javax.swing.JLabel();
-        pnlEcosistema = new javax.swing.JPanel();
         pnlOpcionesJuego = new javax.swing.JPanel();
         btnPausar = new javax.swing.JButton();
         btnReanudar = new javax.swing.JButton();
@@ -72,6 +71,8 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         btnIniciarSimulacion = new javax.swing.JButton();
         cmbEcosistemasGuardados = new javax.swing.JComboBox<>();
         btnCargarEcosistema = new javax.swing.JButton();
+        pnlBGEcosistemas = new javax.swing.JPanel();
+        pnlEcosistema = new javax.swing.JPanel();
         mnbMenu = new javax.swing.JMenuBar();
         mnuOpciones = new javax.swing.JMenu();
         mniEscenarioExperimental = new javax.swing.JMenuItem();
@@ -82,24 +83,28 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        pnlPrincipal.setBackground(new java.awt.Color(102, 0, 0));
+        pnlPrincipal.setBackground(new java.awt.Color(204, 204, 204));
 
-        pnlBanner.setBackground(new java.awt.Color(153, 0, 0));
+        pnlBanner.setBackground(new java.awt.Color(255, 51, 51));
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Bienvenido:");
 
-        lblUsuario.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        lblUsuario.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblUsuario.setForeground(new java.awt.Color(255, 255, 255));
         lblUsuario.setText("jLabel2");
 
+        lblInfoTurno.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         lblInfoTurno.setForeground(new java.awt.Color(255, 255, 255));
 
+        lblInfoPresas.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         lblInfoPresas.setForeground(new java.awt.Color(255, 255, 255));
 
+        lblInfoDepredadores.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         lblInfoDepredadores.setForeground(new java.awt.Color(255, 255, 255));
 
+        lblInfoCarroneros.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         lblInfoCarroneros.setForeground(new java.awt.Color(255, 255, 255));
 
         javax.swing.GroupLayout pnlBannerLayout = new javax.swing.GroupLayout(pnlBanner);
@@ -107,35 +112,123 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlBannerLayout.setHorizontalGroup(
             pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBannerLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(6, 6, 6)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(lblUsuario)
-                .addGap(46, 46, 46)
+                .addGap(42, 42, 42)
                 .addComponent(lblInfoTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(44, 44, 44)
+                .addGap(36, 36, 36)
                 .addComponent(lblInfoPresas, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(37, 37, 37)
                 .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
+                .addGap(83, 83, 83)
                 .addComponent(lblInfoCarroneros, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(228, Short.MAX_VALUE))
         );
         pnlBannerLayout.setVerticalGroup(
             pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBannerLayout.createSequentialGroup()
-                .addContainerGap(30, Short.MAX_VALUE)
+            .addGroup(pnlBannerLayout.createSequentialGroup()
                 .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblInfoCarroneros, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblInfoPresas, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblInfoTurno, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(lblUsuario)
-                            .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(10, 10, 10))
+                    .addGroup(pnlBannerLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(lblInfoPresas, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBannerLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(lblInfoDepredadores, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBannerLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(lblInfoCarroneros, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBannerLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlBannerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(lblUsuario)
+                                .addComponent(jLabel1))
+                            .addComponent(lblInfoTurno, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
+
+        pnlOpcionesJuego.setBackground(new java.awt.Color(255, 153, 0));
+        pnlOpcionesJuego.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnPausar.setBackground(new java.awt.Color(255, 51, 0));
+        btnPausar.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnPausar.setForeground(new java.awt.Color(255, 255, 255));
+        btnPausar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/pausar.png"))); // NOI18N
+        btnPausar.setText("Pausar");
+        btnPausar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPausarActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(btnPausar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 290, 257, -1));
+
+        btnReanudar.setBackground(new java.awt.Color(255, 51, 0));
+        btnReanudar.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnReanudar.setForeground(new java.awt.Color(255, 255, 255));
+        btnReanudar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/reanudar.png"))); // NOI18N
+        btnReanudar.setText("Reanudar");
+        btnReanudar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReanudarActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(btnReanudar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 340, 257, -1));
+
+        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/opciones.png"))); // NOI18N
+        jLabel2.setText("Opciones del juego");
+        pnlOpcionesJuego.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 40, -1, -1));
+
+        btnVerReporte.setBackground(new java.awt.Color(255, 51, 0));
+        btnVerReporte.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnVerReporte.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerReporte.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/reporte.png"))); // NOI18N
+        btnVerReporte.setText("Ver Reporte");
+        btnVerReporte.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerReporteActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(btnVerReporte, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 390, 257, -1));
+
+        btnIniciarSimulacion.setBackground(new java.awt.Color(255, 51, 0));
+        btnIniciarSimulacion.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnIniciarSimulacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnIniciarSimulacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/comenzar.png"))); // NOI18N
+        btnIniciarSimulacion.setText("Iniciar Simulacion");
+        btnIniciarSimulacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIniciarSimulacionActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(btnIniciarSimulacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 240, 257, 40));
+
+        cmbEcosistemasGuardados.setBackground(new java.awt.Color(255, 255, 255));
+        cmbEcosistemasGuardados.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        cmbEcosistemasGuardados.setForeground(new java.awt.Color(0, 0, 0));
+        cmbEcosistemasGuardados.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbEcosistemasGuardadosActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(cmbEcosistemasGuardados, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 310, -1));
+
+        btnCargarEcosistema.setBackground(new java.awt.Color(255, 51, 0));
+        btnCargarEcosistema.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnCargarEcosistema.setForeground(new java.awt.Color(255, 255, 255));
+        btnCargarEcosistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/cargar.png"))); // NOI18N
+        btnCargarEcosistema.setText("Cargar Ecosistema");
+        btnCargarEcosistema.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCargarEcosistemaActionPerformed(evt);
+            }
+        });
+        pnlOpcionesJuego.add(btnCargarEcosistema, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, 257, -1));
+
+        pnlBGEcosistemas.setBackground(new java.awt.Color(102, 102, 102));
 
         pnlEcosistema.setForeground(new java.awt.Color(153, 153, 153));
 
@@ -143,130 +236,50 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         pnlEcosistema.setLayout(pnlEcosistemaLayout);
         pnlEcosistemaLayout.setHorizontalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 780, Short.MAX_VALUE)
+            .addGap(0, 550, Short.MAX_VALUE)
         );
         pnlEcosistemaLayout.setVerticalGroup(
             pnlEcosistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 538, Short.MAX_VALUE)
         );
 
-        pnlOpcionesJuego.setBackground(new java.awt.Color(153, 0, 0));
-
-        btnPausar.setBackground(new java.awt.Color(0, 0, 0));
-        btnPausar.setForeground(new java.awt.Color(255, 255, 255));
-        btnPausar.setText("Pausar");
-        btnPausar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPausarActionPerformed(evt);
-            }
-        });
-
-        btnReanudar.setBackground(new java.awt.Color(0, 0, 0));
-        btnReanudar.setForeground(new java.awt.Color(255, 255, 255));
-        btnReanudar.setText("Reanudar");
-        btnReanudar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnReanudarActionPerformed(evt);
-            }
-        });
-
-        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("Opciones del juego");
-
-        btnVerReporte.setBackground(new java.awt.Color(0, 0, 0));
-        btnVerReporte.setForeground(new java.awt.Color(255, 255, 255));
-        btnVerReporte.setText("Ver Reporte");
-        btnVerReporte.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnVerReporteActionPerformed(evt);
-            }
-        });
-
-        btnIniciarSimulacion.setBackground(new java.awt.Color(0, 0, 0));
-        btnIniciarSimulacion.setForeground(new java.awt.Color(255, 255, 255));
-        btnIniciarSimulacion.setText("Iniciar Simulacion");
-        btnIniciarSimulacion.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnIniciarSimulacionActionPerformed(evt);
-            }
-        });
-
-        cmbEcosistemasGuardados.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        cmbEcosistemasGuardados.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbEcosistemasGuardadosActionPerformed(evt);
-            }
-        });
-
-        btnCargarEcosistema.setText("Cargar Ecosistema");
-        btnCargarEcosistema.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCargarEcosistemaActionPerformed(evt);
-            }
-        });
-
-        javax.swing.GroupLayout pnlOpcionesJuegoLayout = new javax.swing.GroupLayout(pnlOpcionesJuego);
-        pnlOpcionesJuego.setLayout(pnlOpcionesJuegoLayout);
-        pnlOpcionesJuegoLayout.setHorizontalGroup(
-            pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlOpcionesJuegoLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(btnCargarEcosistema)
-                    .addGroup(pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPausar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnReanudar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnVerReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(53, Short.MAX_VALUE))
-        );
-        pnlOpcionesJuegoLayout.setVerticalGroup(
-            pnlOpcionesJuegoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlOpcionesJuegoLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnlBGEcosistemasLayout = new javax.swing.GroupLayout(pnlBGEcosistemas);
+        pnlBGEcosistemas.setLayout(pnlBGEcosistemasLayout);
+        pnlBGEcosistemasLayout.setHorizontalGroup(
+            pnlBGEcosistemasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBGEcosistemasLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2)
-                .addGap(27, 27, 27)
-                .addComponent(btnCargarEcosistema)
-                .addGap(18, 18, 18)
-                .addComponent(cmbEcosistemasGuardados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 303, Short.MAX_VALUE)
-                .addComponent(btnIniciarSimulacion, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(btnPausar)
-                .addGap(18, 18, 18)
-                .addComponent(btnReanudar)
-                .addGap(18, 18, 18)
-                .addComponent(btnVerReporte)
-                .addGap(25, 25, 25))
+                .addComponent(pnlEcosistema, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlBGEcosistemasLayout.setVerticalGroup(
+            pnlBGEcosistemasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBGEcosistemasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pnlEcosistema, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout pnlPrincipalLayout = new javax.swing.GroupLayout(pnlPrincipal);
         pnlPrincipal.setLayout(pnlPrincipalLayout);
         pnlPrincipalLayout.setHorizontalGroup(
             pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrincipalLayout.createSequentialGroup()
-                .addGap(6, 6, 6)
-                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlEcosistema, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlBanner, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                .addComponent(pnlBGEcosistemas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlOpcionesJuego, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(pnlOpcionesJuego, javax.swing.GroupLayout.PREFERRED_SIZE, 371, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(pnlBanner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         pnlPrincipalLayout.setVerticalGroup(
             pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrincipalLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(pnlOpcionesJuego, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnlPrincipalLayout.createSequentialGroup()
+                .addComponent(pnlBanner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(pnlBGEcosistemas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                        .addComponent(pnlBanner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pnlEcosistema, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addComponent(pnlOpcionesJuego, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())))
         );
 
         mnbMenu.setBackground(new java.awt.Color(0, 0, 0));
@@ -324,7 +337,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -820,6 +833,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu mnuCerrarSesio;
     private javax.swing.JMenu mnuOpciones;
     private javax.swing.JMenu mnuSalir;
+    private javax.swing.JPanel pnlBGEcosistemas;
     private javax.swing.JPanel pnlBanner;
     private javax.swing.JPanel pnlEcosistema;
     private javax.swing.JPanel pnlOpcionesJuego;

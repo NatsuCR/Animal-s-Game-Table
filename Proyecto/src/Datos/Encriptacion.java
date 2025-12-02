@@ -61,7 +61,7 @@ public class Encriptacion {
     
     /**
      * Método de prueba para verificar funcionamiento
-     */
+     
     public static void main(String[] args) {
         // Prueba
         String contraseña = "miContraseña123";
@@ -72,4 +72,5 @@ public class Encriptacion {
         System.out.println("Verificación correcta: " + verificar(contraseña, hash));
         System.out.println("Verificación incorrecta: " + verificar("otraContraseña", hash));
     }
+    */
 }

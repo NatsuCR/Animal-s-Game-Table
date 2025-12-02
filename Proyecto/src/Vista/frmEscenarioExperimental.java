@@ -71,9 +71,9 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         rbgTerceraEspecie = new javax.swing.ButtonGroup();
         rbgMutacion = new javax.swing.ButtonGroup();
         pnlPrincipal = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        pnlBanner = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
+        pnlOpciones = new javax.swing.JPanel();
         cmbEcosistemas = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -87,103 +87,160 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         lblAgregarMutacion = new javax.swing.JLabel();
         rbtSiMutar = new javax.swing.JRadioButton();
         rbtNoMutar = new javax.swing.JRadioButton();
+        btnVolver = new javax.swing.JButton();
+        pnlReglas = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+        pnlPrincipal.setBackground(new java.awt.Color(51, 51, 255));
         pnlPrincipal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        pnlBanner.setBackground(new java.awt.Color(0, 0, 153));
+        pnlBanner.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Escoja el ecosistema para empezar a jugar");
+        pnlBanner.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 10, -1, -1));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(286, 286, 286)
-                .addComponent(jLabel1)
-                .addContainerGap(380, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jLabel1)
-                .addContainerGap(35, Short.MAX_VALUE))
-        );
+        pnlPrincipal.add(pnlBanner, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 930, 40));
 
-        pnlPrincipal.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        pnlOpciones.setBackground(new java.awt.Color(0, 0, 153));
+        pnlOpciones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
+        cmbEcosistemas.setBackground(new java.awt.Color(255, 255, 255));
+        cmbEcosistemas.setForeground(new java.awt.Color(0, 0, 0));
         cmbEcosistemas.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Equilibrado", "Depredadores Dominantes", "Presas Dominantes" }));
-        jPanel3.add(cmbEcosistemas, new org.netbeans.lib.awtextra.AbsoluteConstraints(57, 40, 188, -1));
+        pnlOpciones.add(cmbEcosistemas, new org.netbeans.lib.awtextra.AbsoluteConstraints(57, 41, 188, -1));
 
+        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Ecosistemas:");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 6, -1, -1));
+        pnlOpciones.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 6, -1, -1));
 
+        jLabel3.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Turnos:");
-        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 6, -1, -1));
-        jPanel3.add(txtTurnos, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 40, 142, -1));
+        pnlOpciones.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 6, -1, -1));
 
+        txtTurnos.setBackground(new java.awt.Color(255, 255, 255));
+        txtTurnos.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(txtTurnos, new org.netbeans.lib.awtextra.AbsoluteConstraints(263, 41, 142, -1));
+
+        jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Quieres agregar una tercera especie?");
-        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 113, -1, -1));
+        pnlOpciones.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 114, -1, -1));
 
+        rbtSiTerceraEspecie.setBackground(new java.awt.Color(0, 0, 0));
         rbgTerceraEspecie.add(rbtSiTerceraEspecie);
+        rbtSiTerceraEspecie.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        rbtSiTerceraEspecie.setForeground(new java.awt.Color(255, 255, 255));
         rbtSiTerceraEspecie.setText("Si");
-        jPanel3.add(rbtSiTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 147, -1, -1));
+        pnlOpciones.add(rbtSiTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(53, 149, -1, -1));
 
+        rbtNoTerceraEspecie.setBackground(new java.awt.Color(0, 0, 0));
         rbgTerceraEspecie.add(rbtNoTerceraEspecie);
+        rbtNoTerceraEspecie.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        rbtNoTerceraEspecie.setForeground(new java.awt.Color(255, 255, 255));
         rbtNoTerceraEspecie.setText("No");
-        jPanel3.add(rbtNoTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 147, -1, -1));
+        pnlOpciones.add(rbtNoTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(147, 149, -1, -1));
 
-        cmbTerceraEspecie.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel3.add(cmbTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 208, 150, -1));
+        cmbTerceraEspecie.setBackground(new java.awt.Color(255, 255, 255));
+        cmbTerceraEspecie.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        cmbTerceraEspecie.setForeground(new java.awt.Color(0, 0, 0));
+        pnlOpciones.add(cmbTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 230, 150, -1));
 
+        lblTerceraEspecie.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        lblTerceraEspecie.setForeground(new java.awt.Color(255, 255, 255));
         lblTerceraEspecie.setText("Tercera especie");
-        jPanel3.add(lblTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 174, -1, -1));
+        pnlOpciones.add(lblTerceraEspecie, new org.netbeans.lib.awtextra.AbsoluteConstraints(53, 195, -1, -1));
 
+        btnConfirmar.setBackground(new java.awt.Color(0, 204, 0));
+        btnConfirmar.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnConfirmar.setForeground(new java.awt.Color(255, 255, 255));
+        btnConfirmar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/confirmar.png"))); // NOI18N
         btnConfirmar.setText("Confirmar");
         btnConfirmar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnConfirmarActionPerformed(evt);
             }
         });
-        jPanel3.add(btnConfirmar, new org.netbeans.lib.awtextra.AbsoluteConstraints(362, 208, -1, -1));
+        pnlOpciones.add(btnConfirmar, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 270, 160, -1));
 
+        lblAgregarMutacion.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        lblAgregarMutacion.setForeground(new java.awt.Color(255, 255, 255));
         lblAgregarMutacion.setText("Quieres agregar una especie mutada?");
-        jPanel3.add(lblAgregarMutacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(245, 113, -1, -1));
+        pnlOpciones.add(lblAgregarMutacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(287, 114, -1, -1));
 
+        rbtSiMutar.setBackground(new java.awt.Color(0, 0, 0));
         rbgMutacion.add(rbtSiMutar);
+        rbtSiMutar.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        rbtSiMutar.setForeground(new java.awt.Color(255, 255, 255));
         rbtSiMutar.setText("Si");
-        jPanel3.add(rbtSiMutar, new org.netbeans.lib.awtextra.AbsoluteConstraints(245, 147, -1, -1));
+        pnlOpciones.add(rbtSiMutar, new org.netbeans.lib.awtextra.AbsoluteConstraints(333, 149, -1, -1));
 
+        rbtNoMutar.setBackground(new java.awt.Color(0, 0, 0));
         rbgMutacion.add(rbtNoMutar);
+        rbtNoMutar.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        rbtNoMutar.setForeground(new java.awt.Color(255, 255, 255));
         rbtNoMutar.setText("No");
-        jPanel3.add(rbtNoMutar, new org.netbeans.lib.awtextra.AbsoluteConstraints(296, 147, -1, -1));
+        pnlOpciones.add(rbtNoMutar, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 149, -1, -1));
 
+        btnVolver.setBackground(new java.awt.Color(255, 0, 0));
+        btnVolver.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/volver.png"))); // NOI18N
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+        pnlOpciones.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 210, 160, -1));
+
+        pnlPrincipal.add(pnlOpciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 62, 530, 340));
+
+        pnlReglas.setBackground(new java.awt.Color(0, 0, 153));
+
+        jTextArea1.setEditable(false);
+        jTextArea1.setBackground(new java.awt.Color(255, 255, 255));
         jTextArea1.setColumns(20);
+        jTextArea1.setForeground(new java.awt.Color(0, 0, 0));
         jTextArea1.setRows(5);
         jTextArea1.setText("MUTACIONES GENÉTICAS:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n- 10% de animales nacen mutados aleatoriamente\n- Se identifican con borde morado en la matriz\n- Se heredan con 50% de probabilidad\n\nEFECTOS POR ESPECIE:\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🦌 PRESAS MUTADAS:\n   ✓ Se reproducen MÁS RÁPIDO (1 turno en lugar de 2)\n   ✗ Más visibles (borde morado)\n\n🐆 DEPREDADORES MUTADOS:\n   ✓ Aguantan MÁS sin comer (4 turnos en lugar de 3)\n   ✗ Necesitan MÁS comida para reproducirse (2 en lugar de 1)\n\n🦅 CARROÑEROS MUTADOS:\n   ✓ SÚPER resistentes (8 turnos sin comer vs 5)");
         jScrollPane1.setViewportView(jTextArea1);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 10, 353, 290));
+        javax.swing.GroupLayout pnlReglasLayout = new javax.swing.GroupLayout(pnlReglas);
+        pnlReglas.setLayout(pnlReglasLayout);
+        pnlReglasLayout.setHorizontalGroup(
+            pnlReglasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlReglasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 347, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        pnlReglasLayout.setVerticalGroup(
+            pnlReglasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlReglasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
-        pnlPrincipal.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 85, 850, 330));
+        pnlPrincipal.add(pnlReglas, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 62, -1, 340));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 856, Short.MAX_VALUE)
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(pnlPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
         );
 
         pack();
@@ -354,22 +411,29 @@ public class frmEscenarioExperimental extends javax.swing.JDialog {
         iniciarEcosistema();
     }//GEN-LAST:event_btnConfirmarActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnConfirmar;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JComboBox<String> cmbEcosistemas;
     private javax.swing.JComboBox<String> cmbTerceraEspecie;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblAgregarMutacion;
     private javax.swing.JLabel lblTerceraEspecie;
+    private javax.swing.JPanel pnlBanner;
+    private javax.swing.JPanel pnlOpciones;
     private javax.swing.JPanel pnlPrincipal;
+    private javax.swing.JPanel pnlReglas;
     private javax.swing.ButtonGroup rbgMutacion;
     private javax.swing.ButtonGroup rbgTerceraEspecie;
     private javax.swing.JRadioButton rbtNoMutar;
