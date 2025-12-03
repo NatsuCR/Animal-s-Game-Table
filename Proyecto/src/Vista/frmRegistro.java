@@ -94,9 +94,9 @@ public class frmRegistro extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        pnlPrincipal.setBackground(new java.awt.Color(51, 51, 255));
+        pnlPrincipal.setBackground(new java.awt.Color(0, 153, 204));
 
-        pnlOpciones.setBackground(new java.awt.Color(0, 0, 255));
+        pnlOpciones.setBackground(new java.awt.Color(0, 102, 153));
         pnlOpciones.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         pnlOpciones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -173,13 +173,13 @@ public class frmRegistro extends javax.swing.JDialog {
         txtDateChooser.setCurrentView(new datechooser.view.appearance.AppearancesList("Swing",
             new datechooser.view.appearance.ViewAppearance("custom",
                 new datechooser.view.appearance.swing.SwingCellAppearance(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12),
-                    new java.awt.Color(187, 187, 187),
+                    new java.awt.Color(204, 204, 204),
                     new java.awt.Color(0, 0, 255),
                     false,
                     true,
                     new datechooser.view.appearance.swing.ButtonPainter()),
                 new datechooser.view.appearance.swing.SwingCellAppearance(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12),
-                    new java.awt.Color(187, 187, 187),
+                    new java.awt.Color(204, 204, 204),
                     new java.awt.Color(0, 0, 255),
                     true,
                     true,
@@ -197,13 +197,13 @@ public class frmRegistro extends javax.swing.JDialog {
                     true,
                     new datechooser.view.appearance.swing.LabelPainter()),
                 new datechooser.view.appearance.swing.SwingCellAppearance(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12),
-                    new java.awt.Color(187, 187, 187),
+                    new java.awt.Color(204, 204, 204),
                     new java.awt.Color(0, 0, 255),
                     false,
                     true,
                     new datechooser.view.appearance.swing.LabelPainter()),
                 new datechooser.view.appearance.swing.SwingCellAppearance(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12),
-                    new java.awt.Color(187, 187, 187),
+                    new java.awt.Color(204, 204, 204),
                     new java.awt.Color(255, 0, 0),
                     false,
                     false,
@@ -221,7 +221,7 @@ public class frmRegistro extends javax.swing.JDialog {
     lblMujerIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/mujer.png"))); // NOI18N
     pnlOpciones.add(lblMujerIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 120, -1, -1));
 
-    pnlBanner.setBackground(new java.awt.Color(0, 0, 255));
+    pnlBanner.setBackground(new java.awt.Color(0, 102, 153));
 
     jLabel1.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
     jLabel1.setForeground(new java.awt.Color(255, 255, 255));
@@ -249,13 +249,12 @@ public class frmRegistro extends javax.swing.JDialog {
     pnlPrincipal.setLayout(pnlPrincipalLayout);
     pnlPrincipalLayout.setHorizontalGroup(
         pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-        .addGroup(pnlPrincipalLayout.createSequentialGroup()
+        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrincipalLayout.createSequentialGroup()
             .addGap(6, 6, 6)
-            .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                 .addComponent(pnlBanner, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlPrincipalLayout.createSequentialGroup()
-                    .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 633, Short.MAX_VALUE)
-                    .addContainerGap())))
+                .addComponent(pnlOpciones, javax.swing.GroupLayout.DEFAULT_SIZE, 633, Short.MAX_VALUE))
+            .addContainerGap())
     );
     pnlPrincipalLayout.setVerticalGroup(
         pnlPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
