@@ -204,7 +204,7 @@ public class AnalizadorEscenarios {
     }
     
     /**
-     * Compara tres escenarios y determina el más estable
+     * Comparación de los tres escenarios y determina el más estable
      */
     public static String compararEstabilidad(MetricasEscenario eq, MetricasEscenario depDom, MetricasEscenario presDom) {
         StringBuilder analisis = new StringBuilder();

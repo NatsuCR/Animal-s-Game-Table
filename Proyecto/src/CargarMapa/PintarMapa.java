@@ -48,9 +48,9 @@ public class PintarMapa {
             iconoDepredadorMuerto = cargarImagen("imagenes/depredadormuerto.png");
             iconoCarroneroMuerto = cargarImagen("imagenes/carroneromuerto.png");
 
-            System.out.println("✅ Imágenes cargadas correctamente");
+            System.out.println("Imágenes cargadas correctamente");
         } catch (Exception e) {
-            System.err.println("⚠️ No se pudieron cargar las imágenes, usando modo texto");
+            System.err.println("No se pudieron cargar las imágenes, usando modo texto");
             iconoPresa = null;
             iconoDepredador = null;
             iconoCarronero = null;
