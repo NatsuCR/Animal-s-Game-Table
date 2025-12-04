@@ -17,104 +17,97 @@ public class AnalizadorEscenarios {
      * Analiza un escenario completo y calcula todas sus métricas
      * MODIFICADO: Ahora usa leerEstadosTurnosPorEscenario para filtrar
      */
-    public static MetricasEscenario analizarEscenario(String nombreEscenario) {
+   public static MetricasEscenario analizarEscenario(String nombreEscenario) {
+       List<EstadoTurno> estados = GestorArchivos.leerUltimaEjecucionDeEscenario(nombreEscenario);
+       
+       if (estados.isEmpty()) {
+           System.out.println("No se encontraron estados para el escenario: " + nombreEscenario);
+           return null;
+       }
+       
+       System.out.println("Analizando última ejecución de '" + nombreEscenario + "' con " + estados.size() + " turnos");
+       
+       MetricasEscenario metricas = new MetricasEscenario(nombreEscenario);
+       
+       EstadoTurno estadoInicial = estados.get(0);
+       EstadoTurno estadoFinal = estados.get(estados.size() - 1);
         
-        List<EstadoTurno> estados = GestorArchivos.leerEstadosTurnosPorEscenario(nombreEscenario);
-        
-        if (estados.isEmpty()) {
-            System.out.println("⚠ No se encontraron estados para el escenario: " + nombreEscenario);
-            return null;
-        }
-        
-        System.out.println("✓ Analizando escenario '" + nombreEscenario + "' con " + estados.size() + " turnos");
-        
-        MetricasEscenario metricas = new MetricasEscenario(nombreEscenario);
-        
-        // Datos iniciales y finales
-        EstadoTurno estadoInicial = estados.get(0);
-        EstadoTurno estadoFinal = estados.get(estados.size() - 1);
-        
-        metricas.setTurnosTotales(estadoFinal.getNumeroTurno());
-        metricas.setPoblacionInicialPresas(estadoInicial.getCantidadPresas());
-        metricas.setPoblacionInicialDepredadores(estadoInicial.getCantidadDepredadores());
-        metricas.setPoblacionInicialCarroneros(estadoInicial.getCantidadTerceraEspecie());
-        metricas.setPoblacionFinalPresas(estadoFinal.getCantidadPresas());
-        metricas.setPoblacionFinalDepredadores(estadoFinal.getCantidadDepredadores());
-        metricas.setPoblacionFinalCarroneros(estadoFinal.getCantidadTerceraEspecie());
-        
+       metricas.setTurnosTotales(estadoFinal.getNumeroTurno());
+       metricas.setPoblacionInicialPresas(estadoInicial.getCantidadPresas());
+       metricas.setPoblacionInicialDepredadores(estadoInicial.getCantidadDepredadores());
+       metricas.setPoblacionInicialCarroneros(estadoInicial.getCantidadTerceraEspecie());
+       metricas.setPoblacionFinalPresas(estadoFinal.getCantidadPresas());
+       metricas.setPoblacionFinalDepredadores(estadoFinal.getCantidadDepredadores());
+       metricas.setPoblacionFinalCarroneros(estadoFinal.getCantidadTerceraEspecie());
+
+    
         // Procesar evolución y calcular métricas
-        int maxPresas = 0;
-        int maxDepredadores = 0;
-        int maxCarroneros = 0;
-        double sumaPresas = 0;
-        double sumaDepredadores = 0;
-        double sumaCarroneros = 0;
-        double sumaOcupacion = 0;
+       int maxPresas = 0;
+       int maxDepredadores = 0;
+       int maxCarroneros = 0;
+       double sumaPresas = 0;
+       double sumaDepredadores = 0;
+       double sumaCarroneros = 0;
+       double sumaOcupacion = 0;
+       
+       for (EstadoTurno estado : estados) {
+           int presas = estado.getCantidadPresas();
+           int depredadores = estado.getCantidadDepredadores();
+           int carroneros = estado.getCantidadTerceraEspecie();
+           double ocupacion = (presas + depredadores + carroneros) * 100.0 / 100.0;
+           
+           metricas.getEvolucionPresas().add(presas);
+           metricas.getEvolucionDepredadores().add(depredadores);
+           metricas.getEvolucionCarroneros().add(carroneros);
+           metricas.getEvolucionOcupacion().add(ocupacion);
         
-        for (EstadoTurno estado : estados) {
-            int presas = estado.getCantidadPresas();
-            int depredadores = estado.getCantidadDepredadores();
-            int carroneros = estado.getCantidadTerceraEspecie();
-            double ocupacion = (presas + depredadores + carroneros) * 100.0 / 100.0;
-            
-            // Evolución para gráficos
-            metricas.getEvolucionPresas().add(presas);
-            metricas.getEvolucionDepredadores().add(depredadores);
-            metricas.getEvolucionCarroneros().add(carroneros);
-            metricas.getEvolucionOcupacion().add(ocupacion);
-            
-            // Máximos
-            maxPresas = Math.max(maxPresas, presas);
-            maxDepredadores = Math.max(maxDepredadores, depredadores);
-            maxCarroneros = Math.max(maxCarroneros, carroneros);
-            
-            // Sumas para promedios
-            sumaPresas += presas;
-            sumaDepredadores += depredadores;
-            sumaCarroneros += carroneros;
-            sumaOcupacion += ocupacion;
-            
-            // Detectar extinciones
-            if (presas == 0 && metricas.getTurnoExtincionPresas() == -1 && estado.getNumeroTurno() > 0) {
-                metricas.setTurnoExtincionPresas(estado.getNumeroTurno());
-            }
-            if (depredadores == 0 && metricas.getTurnoExtincionDepredadores() == -1 && estado.getNumeroTurno() > 0) {
-                metricas.setTurnoExtincionDepredadores(estado.getNumeroTurno());
-            }
-            if (carroneros == 0 && metricas.getTurnoExtincionCarroneros() == -1 && estado.getNumeroTurno() > 0) {
-                metricas.setTurnoExtincionCarroneros(estado.getNumeroTurno());
-            }
-        }
+           maxPresas = Math.max(maxPresas, presas);
+           maxDepredadores = Math.max(maxDepredadores, depredadores);
+           maxCarroneros = Math.max(maxCarroneros, carroneros);
         
-        metricas.setMaxPresas(maxPresas);
-        metricas.setMaxDepredadores(maxDepredadores);
-        metricas.setMaxCarroneros(maxCarroneros);
-        
-        // Promedios
-        int n = estados.size();
-        metricas.setPromedioPresas(sumaPresas / n);
-        metricas.setPromedioDepredadores(sumaDepredadores / n);
-        metricas.setPromedioCarroneros(sumaCarroneros / n);
-        metricas.setPromedioOcupacion(sumaOcupacion / n);
-        
-        // Desviaciones estándar (variabilidad)
-        metricas.setDesviacionPresas(calcularDesviacion(metricas.getEvolucionPresas(), metricas.getPromedioPresas()));
-        metricas.setDesviacionDepredadores(calcularDesviacion(metricas.getEvolucionDepredadores(), metricas.getPromedioDepredadores()));
-        
-        // Índice de estabilidad (menor desviación = mayor estabilidad)
-        double desviacionTotal = metricas.getDesviacionPresas() + metricas.getDesviacionDepredadores();
-        metricas.setIndiceEstabilidad(1000.0 / (1.0 + desviacionTotal)); // Normalizado
-        
-        // Velocidad de extinción (turnos hasta primera extinción)
-        int primeraExtincion = obtenerPrimeraExtincion(metricas);
-        if (primeraExtincion > 0) {
-            metricas.setVelocidadExtincion(primeraExtincion);
-        } else {
-            metricas.setVelocidadExtincion(metricas.getTurnosTotales()); // No hubo extinción
-        }
-        
-        return metricas;
-    }
+           sumaPresas += presas;
+           sumaDepredadores += depredadores;
+           sumaCarroneros += carroneros;
+           sumaOcupacion += ocupacion;
+           
+           if (presas == 0 && metricas.getTurnoExtincionPresas() == -1 && estado.getNumeroTurno() > 0) {
+               metricas.setTurnoExtincionPresas(estado.getNumeroTurno());
+           }
+           
+           if (depredadores == 0 && metricas.getTurnoExtincionDepredadores() == -1 && estado.getNumeroTurno() > 0) {
+               metricas.setTurnoExtincionDepredadores(estado.getNumeroTurno());
+           }
+           
+           if (carroneros == 0 && metricas.getTurnoExtincionCarroneros() == -1 && estado.getNumeroTurno() > 0) {
+               metricas.setTurnoExtincionCarroneros(estado.getNumeroTurno());
+           }
+       }
+       
+       metricas.setMaxPresas(maxPresas);
+       metricas.setMaxDepredadores(maxDepredadores);
+       metricas.setMaxCarroneros(maxCarroneros);
+       
+       int n = estados.size();
+       metricas.setPromedioPresas(sumaPresas / n);
+       metricas.setPromedioDepredadores(sumaDepredadores / n);
+       metricas.setPromedioCarroneros(sumaCarroneros / n);
+       metricas.setPromedioOcupacion(sumaOcupacion / n);
+    
+       metricas.setDesviacionPresas(calcularDesviacion(metricas.getEvolucionPresas(), metricas.getPromedioPresas()));
+       metricas.setDesviacionDepredadores(calcularDesviacion(metricas.getEvolucionDepredadores(), metricas.getPromedioDepredadores()));
+    
+       double desviacionTotal = metricas.getDesviacionPresas() + metricas.getDesviacionDepredadores();
+       metricas.setIndiceEstabilidad(1000.0 / (1.0 + desviacionTotal));
+       
+       int primeraExtincion = obtenerPrimeraExtincion(metricas);
+       if (primeraExtincion > 0) {
+           metricas.setVelocidadExtincion(primeraExtincion);
+       } else {
+           metricas.setVelocidadExtincion(metricas.getTurnosTotales());
+       }
+       return metricas;
+   }
+    
     
     /**
      * Calcula la desviación estándar de una lista de valores
