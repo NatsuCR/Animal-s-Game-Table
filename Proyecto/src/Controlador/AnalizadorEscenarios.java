@@ -18,7 +18,7 @@ public class AnalizadorEscenarios {
      * MODIFICADO: Ahora usa leerEstadosTurnosPorEscenario para filtrar
      */
     public static MetricasEscenario analizarEscenario(String nombreEscenario) {
-        // CAMBIO CLAVE: Ahora filtra por nombre de escenario
+        
         List<EstadoTurno> estados = GestorArchivos.leerEstadosTurnosPorEscenario(nombreEscenario);
         
         if (estados.isEmpty()) {

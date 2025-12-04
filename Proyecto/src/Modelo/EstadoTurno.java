@@ -13,8 +13,7 @@ import java.util.List;
  */
 public class EstadoTurno {
     
-    // Atributos
-    private String nombreEscenario;  // NUEVO: Nombre del escenario (Equilibrado, Depredadores Dominantes, etc)
+    private String nombreEscenario;  
     private int numeroTurno;
     private int cantidadPresas;
     private int cantidadDepredadores;
@@ -100,7 +99,7 @@ public class EstadoTurno {
     }
     
     /**
-     * Verifica si alguna especie se extinguió en este turno
+     * Validación de si alguna especie se extinguió en este turno
      * @return String con la especie extinta o null si no hay extinción
      */
     public String verificarExtincion() {
@@ -156,7 +155,6 @@ public class EstadoTurno {
         try {
             String[] datos = linea.split("\\|");
             
-            // Soportar formato nuevo con nombre de escenario (7 campos)
             if (datos.length == 7) {
                 String escenario = datos[0];
                 int turno = Integer.parseInt(datos[1]);
@@ -178,7 +176,7 @@ public class EstadoTurno {
                 
                 return estado;
             }
-            // Soportar formato antiguo sin nombre de escenario (6 campos) - para compatibilidad
+
             else if (datos.length == 6) {
                 int turno = Integer.parseInt(datos[0]);
                 int presas = Integer.parseInt(datos[1]);

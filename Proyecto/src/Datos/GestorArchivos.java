@@ -172,12 +172,12 @@ public class GestorArchivos {
                 writer.println(linea);
             }
             
-            System.out.println("✅ Ecosistema guardado: " + identificador);
+            System.out.println("Ecosistema guardado: " + identificador);
             
             return identificador;
             
         } catch (IOException e) {
-            System.err.println("❌ Error al guardar ecosistema: " + e.getMessage());
+            System.err.println("Error al guardar ecosistema: " + e.getMessage());
             return null;
         }
     }
@@ -192,7 +192,7 @@ public class GestorArchivos {
             crearCarpetaSiNoExiste();
             
             if (!Files.exists(Paths.get(ARCHIVO_ECOSISTEMA))) {
-                System.err.println("❌ Archivo ecosistema.txt no encontrado");
+                System.err.println("Archivo ecosistema.txt no encontrado");
                 return null;
             }
             
@@ -212,10 +212,10 @@ public class GestorArchivos {
                 }
             }
             
-            System.err.println("❌ Ecosistema no encontrado: " + identificador);
+            System.err.println("Ecosistema no encontrado: " + identificador);
             
         } catch (Exception e) {
-            System.err.println("❌ Error al cargar ecosistema: " + e.getMessage());
+            System.err.println("Error al cargar ecosistema: " + e.getMessage());
             e.printStackTrace();
         }
         
@@ -253,7 +253,7 @@ public class GestorArchivos {
             }
             
         } catch (IOException e) {
-            System.err.println("❌ Error al listar ecosistemas: " + e.getMessage());
+            System.err.println("Error al listar ecosistemas: " + e.getMessage());
         }
         
         return ecosistemas;
@@ -301,7 +301,7 @@ public class GestorArchivos {
             }
             
         } catch (IOException e) {
-            System.err.println("❌ Error al eliminar ecosistema: " + e.getMessage());
+            System.err.println("Error al eliminar ecosistema: " + e.getMessage());
             return false;
         }
     }
@@ -394,7 +394,7 @@ public class GestorArchivos {
         File archivo = new File(ARCHIVO_ESTADOS);
         
         if (!archivo.exists()) {
-            System.out.println("⚠ Archivo de estados no existe: " + ARCHIVO_ESTADOS);
+            System.out.println("Archivo de estados no existe: " + ARCHIVO_ESTADOS);
             return estados;
         }
         
@@ -417,7 +417,7 @@ public class GestorArchivos {
                 }
             }
             
-            System.out.println("📊 Estadísticas de lectura:");
+            System.out.println("Estadísticas de lectura:");
             System.out.println("   - Líneas totales leídas: " + lineasLeidas);
             System.out.println("   - Estados del escenario '" + nombreEscenario + "': " + lineasFiltradas);
             

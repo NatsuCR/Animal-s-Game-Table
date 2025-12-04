@@ -93,7 +93,8 @@ public class Reporte {
         if (cantidadFinalTerceraEspecie > 0 || turnoExtincionTerceraEspecie > 0) {
             if (turnoExtincionTerceraEspecie > 0) {
                 sb.append("Carroñeros se extinguieron en el turno: ").append(turnoExtincionTerceraEspecie).append("\n");
-            } else {
+            }
+            else {
                 sb.append("Carroñeros: No se extinguieron\n");
             }
         }
@@ -119,13 +120,13 @@ public class Reporte {
             case "equilibrado":
                 sb.append("ESCENARIO EQUILIBRADO:\n");
                 if (cantidadFinalPresas > 0 && cantidadFinalDepredadores > 0) {
-                    sb.append("✓ Se mantuvo el equilibrio. Ambas especies sobrevivieron.\n");
+                    sb.append("Se mantuvo el equilibrio. Ambas especies sobrevivieron.\n");
                 } else if (cantidadFinalPresas > 0) {
-                    sb.append("✗ Las presas dominaron. Los depredadores se extinguieron.\n");
+                    sb.append("Las presas dominaron. Los depredadores se extinguieron.\n");
                 } else if (cantidadFinalDepredadores > 0) {
-                    sb.append("✗ Los depredadores dominaron. Las presas se extinguieron.\n");
+                    sb.append("Los depredadores dominaron. Las presas se extinguieron.\n");
                 } else {
-                    sb.append("✗ Colapso total. Ambas especies se extinguieron.\n");
+                    sb.append("Colapso total. Ambas especies se extinguieron.\n");
                 }
                 break;
                 
@@ -133,11 +134,11 @@ public class Reporte {
             case "depredadoresdominantes":
                 sb.append("ESCENARIO DEPREDADORES DOMINANTES:\n");
                 if (turnoExtincionPresas > 0) {
-                    sb.append("✓ Como esperado, las presas se extinguieron rápidamente (turno ")
+                    sb.append("Como esperado, las presas se extinguieron rápidamente (turno ")
                       .append(turnoExtincionPresas).append(").\n");
                     
                     if (turnoExtincionDepredadores > 0) {
-                        sb.append("✓ Los depredadores también se extinguieron por falta de alimento (turno ")
+                        sb.append("Los depredadores también se extinguieron por falta de alimento (turno ")
                           .append(turnoExtincionDepredadores).append(").\n");
                     }
                 }
@@ -149,10 +150,10 @@ public class Reporte {
                 int ocupacionFinal = cantidadFinalPresas + cantidadFinalDepredadores + cantidadFinalTerceraEspecie;
                 
                 if (porcentajeOcupacionFinal > 80) {
-                    sb.append("✓ Alta ocupación de la matriz (").append(String.format("%.1f", porcentajeOcupacionFinal))
+                    sb.append("Alta ocupación de la matriz (").append(String.format("%.1f", porcentajeOcupacionFinal))
                       .append("%). Las presas se reprodujeron masivamente.\n");
                 } else {
-                    sb.append("✓ Ocupación moderada (").append(String.format("%.1f", porcentajeOcupacionFinal))
+                    sb.append("Ocupación moderada (").append(String.format("%.1f", porcentajeOcupacionFinal))
                       .append("%). Se alcanzó cierto equilibrio.\n");
                 }
                 break;

@@ -1,9 +1,6 @@
 package Modelo;
 
-/**
- * Clase Modelo que representa una Presa
- * SOLO contiene datos, sin lógica de negocio
- */
+
 public class Presa extends Animal {
     
     // Atributos específicos de Presa

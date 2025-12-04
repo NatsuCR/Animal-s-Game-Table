@@ -19,14 +19,12 @@ public class Usuario {
     private String nombre;
     private Date fechaNacimiento;
     private String genero;
-    private String contrasena; // Se guardará encriptada
+    private String contrasena; 
     private String correo;
 
-    // Constructor vacío
     public Usuario() {
     }
 
-    // Constructor con parámetros
     public Usuario(int cedula, String nombre, Date fechaNacimiento,
             String genero, String contrasena, String correo) {
         this.cedula = cedula;
@@ -104,7 +102,6 @@ public class Usuario {
 
         int edad = fechaActual.get(Calendar.YEAR) - fechaNac.get(Calendar.YEAR);
 
-        // Ajustar si aún no ha cumplido años este año
         if (fechaActual.get(Calendar.MONTH) < fechaNac.get(Calendar.MONTH)
                 || (fechaActual.get(Calendar.MONTH) == fechaNac.get(Calendar.MONTH)
                 && fechaActual.get(Calendar.DAY_OF_MONTH) < fechaNac.get(Calendar.DAY_OF_MONTH))) {

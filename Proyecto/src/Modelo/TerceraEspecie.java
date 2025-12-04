@@ -1,9 +1,6 @@
 package Modelo;
 
-/**
- * Clase Modelo que representa la Tercera Especie (Carroñero) SOLO contiene
- * datos, sin lógica de negocio
- */
+
 public class TerceraEspecie extends Animal {
 
     // Atributos específicos del Carroñero
@@ -64,7 +61,6 @@ public class TerceraEspecie extends Animal {
     // Métodos abstractos heredados (delegados a GestorTerceraEspecie)
     @Override
     public void mover(Ecosistema ecosistema) {
-        // Este método ya no se usa, toda la lógica está en GestorTerceraEspecie
     }
 
     @Override
@@ -74,7 +70,6 @@ public class TerceraEspecie extends Animal {
 
     @Override
     public Animal reproducir(Ecosistema ecosistema) {
-        // Este método ya no se usa, toda la lógica está en GestorTerceraEspecie
         return null;
     }
 }

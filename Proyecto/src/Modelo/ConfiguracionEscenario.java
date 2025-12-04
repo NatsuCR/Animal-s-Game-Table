@@ -16,7 +16,7 @@ public class ConfiguracionEscenario {
     private int cantidadTerceraEspecieIniciales;
     private int maxTurnos;
     private String nombreEscenario;
-    private String extensionActiva; // "ninguna", "tercera_especie", "mutacion", "ambas"
+    private String extensionActiva; 
 
     // Constructor vacío
     public ConfiguracionEscenario() {
@@ -91,8 +91,7 @@ public class ConfiguracionEscenario {
         } else {
             extensionActiva = "mutacion";
         }
-    }
-//    
+    }   
 
     /**
      * Valida que la configuración sea correcta

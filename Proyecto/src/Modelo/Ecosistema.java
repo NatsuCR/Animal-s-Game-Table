@@ -9,10 +9,8 @@ import java.util.List;
  */
 public class Ecosistema {
     
-    // Constantes
     public static final int TAMANO_MATRIZ = 10;
     
-    // Atributos
     private Celda[][] matriz;
     private List<Presa> presas;
     private List<Depredador> depredadores;
@@ -40,7 +38,7 @@ public class Ecosistema {
         this.hayExtincion = false;
     }
     
-    // Constructor con configuración
+    // Constructor ajustado
     public Ecosistema(ConfiguracionEscenario configuracion) {
         this();
         this.configuracion = configuracion;

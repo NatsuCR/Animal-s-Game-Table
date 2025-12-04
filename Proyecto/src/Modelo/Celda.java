@@ -12,13 +12,12 @@ import javax.swing.ImageIcon;
  */
 public class Celda {
 
-    // Atributos
     private int x;
     private int y;
-    private Animal contenido; // null si está vacía
+    private Animal contenido; 
     private ImageIcon icono;
 
-    // Constructor
+
     public Celda(int x, int y) {
         this.x = x;
         this.y = y;

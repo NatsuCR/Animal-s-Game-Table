@@ -10,15 +10,11 @@ package Modelo;
  */
 public class SesionUsuario {
     
-    // Instancia única (patrón Singleton)
+
     private static SesionUsuario instancia;
     
-    // Usuario actualmente logueado
     private Usuario usuarioActual;
     
-    /**
-     * Constructor privado (Singleton)
-     */
     private SesionUsuario() {
         this.usuarioActual = null;
     }
@@ -89,10 +85,6 @@ public class SesionUsuario {
         return usuarioActual != null ? usuarioActual.getCorreo() : null;
     }
     
-    /**
-     * Información de la sesión para debugging
-     * @return String con información de sesión
-     */
     @Override
     public String toString() {
         if (haySesionActiva()) {

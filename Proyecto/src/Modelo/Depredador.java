@@ -66,7 +66,7 @@ public class Depredador extends Animal {
     
     @Override
     public void mover(Ecosistema ecosistema) {
-        // Este método ya no se usa, toda la lógica está en GestorDepredador
+ 
     }
     
     @Override
@@ -76,7 +76,6 @@ public class Depredador extends Animal {
     
     @Override
     public Animal reproducir(Ecosistema ecosistema) {
-        // Este método ya no se usa, toda la lógica está en GestorDepredador
         return null;
     }
 }

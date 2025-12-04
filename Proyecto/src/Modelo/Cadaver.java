@@ -20,7 +20,6 @@ public class Cadaver extends Animal {
         this.turnosEnDescomposicion = 0;
     }
     
-    // Implementar métodos abstractos (aunque los cadáveres no se muevan ni reproduzcan)
     
     @Override
     public void mover(Ecosistema ecosistema) {
