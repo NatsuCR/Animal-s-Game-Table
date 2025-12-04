@@ -14,6 +14,7 @@ import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -454,4 +455,101 @@ public class GestorArchivos {
         System.out.println("Ecosistema: " + new File(ARCHIVO_ECOSISTEMA).getAbsolutePath());
         System.out.println("Estados: " + new File(ARCHIVO_ESTADOS).getAbsolutePath());
     }
+    
+    /**
+    * Limpia el archivo de estados al cerrar sesión
+    * Esto evita acumulación de datos entre sesiones
+    */
+    public static boolean limpiarEstadosAlCerrarSesion() {
+        try {
+            crearCarpetaSiNoExiste();
+            
+            // Crear un respaldo antes de limpiar (opcional)
+            File archivo = new File(ARCHIVO_ESTADOS);
+            if (archivo.exists() && archivo.length() > 0) {
+                String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+                File respaldo = new File(CARPETA_ARCHIVOS + "/estado_turnos_backup_" + timestamp + ".txt");
+                
+                try {
+                    Files.copy(archivo.toPath(), respaldo.toPath());
+                    System.out.println("Respaldo creado: " + respaldo.getName());
+                } catch (IOException e) {
+                    System.err.println(" No se pudo crear respaldo: " + e.getMessage());
+                }
+            }
+            
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(ARCHIVO_ESTADOS))) {
+                System.out.println("Archivo estado_turnos.txt limpiado");
+                return true;
+            }
+            
+        } catch (IOException e) {
+            System.err.println("Error al limpiar estados: " + e.getMessage());
+            return false;
+        }
+    }
+    
+    public static List<EstadoTurno> leerUltimaEjecucionDeEscenario(String nombreEscenario) {
+        List<EstadoTurno> todosLosEstados = leerEstadosTurnosPorEscenario(nombreEscenario);
+        
+        if (todosLosEstados.isEmpty()) {
+            return todosLosEstados;
+        }
+    
+        // Buscar el último turno 0 (indica inicio de nueva ejecución)
+        int ultimoTurno0 = -1;
+        
+        for (int i = todosLosEstados.size() - 1; i >= 0; i--) {
+            if (todosLosEstados.get(i).getNumeroTurno() == 0) {
+                ultimoTurno0 = i;
+                break;
+            }
+        }
+        
+        if (ultimoTurno0 == -1) {
+            System.err.println("️ No se encontró turno 0 para " + nombreEscenario);
+            return todosLosEstados;
+        }
+        
+        List<EstadoTurno> ultimaEjecucion = new ArrayList<>(todosLosEstados.subList(ultimoTurno0, todosLosEstados.size())
+        );
+    
+        System.out.println("Última ejecución de '" + nombreEscenario + "': " 
+                       + ultimaEjecucion.size() + " turnos");
+        return ultimaEjecucion;
+    }
+
+
+    public static void imprimirEstadisticasArchivo() {
+        List<EstadoTurno> todos = leerEstadosTurnos();
+        
+        System.out.println("\n=== ESTADÍSTICAS DEL ARCHIVO ===");
+        System.out.println("Total de líneas: " + todos.size());
+    
+        Map<String, Integer> conteoEscenarios = new HashMap<>();
+        Map<String, Integer> turno0PorEscenario = new HashMap<>();
+        
+        for (EstadoTurno estado : todos) {
+            String escenario = estado.getNombreEscenario();
+            conteoEscenarios.put(escenario, conteoEscenarios.getOrDefault(escenario, 0) + 1);
+            
+            if (estado.getNumeroTurno() == 0) {
+                turno0PorEscenario.put(escenario, turno0PorEscenario.getOrDefault(escenario, 0) + 1);
+            }
+        }
+        
+        System.out.println("\n--- Turnos por escenario ---");
+        for (Map.Entry<String, Integer> entry : conteoEscenarios.entrySet()) {
+            System.out.println("  " + entry.getKey() + ": " + entry.getValue() + " turnos");
+        }
+        
+        System.out.println("\n--- Ejecuciones (turno 0) por escenario ---");
+        for (Map.Entry<String, Integer> entry : turno0PorEscenario.entrySet()) {
+            System.out.println("  " + entry.getKey() + ": " + entry.getValue() + " ejecuciones");
+        }
+        
+        System.out.println("================================\n");
+    }
+    
+    
 }
