@@ -9,48 +9,51 @@ public class ReporteControlador {
     /**
      * Genera un reporte completo analizando el archivo estado_turnos.txt
      */
+    
     public static Reporte generarReporte(String nombreEscenario, String extensionActiva) {
-        List<EstadoTurno> estados = GestorArchivos.leerEstadosTurnos();
+        List<EstadoTurno> estados = GestorArchivos.leerUltimaEjecucionDeEscenario(nombreEscenario);
         
         if (estados.isEmpty()) {
-            System.err.println("No hay estados de turnos para generar reporte");
+            System.err.println("No hay estados de turnos para generar reporte de " + nombreEscenario);
             return null;
         }
         
-        Reporte reporte = new Reporte();
+        System.out.println("Generando reporte de última ejecución: " + estados.size() + " turnos");
         
+        Reporte reporte = new Reporte();
+    
         // 1. Configurar información básica
         reporte.setNombreEscenario(nombreEscenario);
         reporte.setExtensionActiva(extensionActiva);
-        
-        // 2. Total de turnos
+    
+        // 2. Total de turnos (del último estado)
         EstadoTurno ultimoEstado = estados.get(estados.size() - 1);
         reporte.setTotalTurnos(ultimoEstado.getNumeroTurno());
-        
-        // 3. Cantidades finales
+    
+        // 3. Cantidades finales (del último estado)
         reporte.setCantidadFinalPresas(ultimoEstado.getCantidadPresas());
         reporte.setCantidadFinalDepredadores(ultimoEstado.getCantidadDepredadores());
         reporte.setCantidadFinalTerceraEspecie(ultimoEstado.getCantidadTerceraEspecie());
-        
+    
         // 4. Porcentaje de ocupación final
         int celdasOcupadasFinal = ultimoEstado.getCantidadPresas() + 
-                                  ultimoEstado.getCantidadDepredadores() + 
-                                  ultimoEstado.getCantidadTerceraEspecie();
+                              ultimoEstado.getCantidadDepredadores() + 
+                              ultimoEstado.getCantidadTerceraEspecie();
         double porcentaje = (celdasOcupadasFinal * 100.0) / 100.0;
         reporte.setPorcentajeOcupacionFinal(porcentaje);
-        
-        // 5. Detectar turnos de extinción (CORREGIDO)
+    
+        // 5. Detectar turnos de extinción
         reporte.setTurnoExtincionPresas(detectarTurnoExtincion(estados, "Presas"));
         reporte.setTurnoExtincionDepredadores(detectarTurnoExtincion(estados, "Depredadores"));
         reporte.setTurnoExtincionTerceraEspecie(detectarTurnoExtincion(estados, "Carroñeros"));
-        
-        // 6. Datos para gráficos
+    
+        // 6. Preparar datos para gráficos
         Map<String, Integer> datosPoblacion = new HashMap<>();
         datosPoblacion.put("Presas", ultimoEstado.getCantidadPresas());
         datosPoblacion.put("Depredadores", ultimoEstado.getCantidadDepredadores());
         datosPoblacion.put("Carroñeros", ultimoEstado.getCantidadTerceraEspecie());
         reporte.setDatosGraficoPoblacion(datosPoblacion);
-        
+    
         Map<String, Integer> datosOcupacion = new HashMap<>();
         datosOcupacion.put("Ocupadas", celdasOcupadasFinal);
         datosOcupacion.put("Vacías", 100 - celdasOcupadasFinal);
@@ -58,11 +61,7 @@ public class ReporteControlador {
         
         return reporte;
     }
-    
-    /**
-     * Detecta el turno en que se extinguió una especie
-     * CORREGIDO: Solo retorna extinción si la especie NO se recuperó
-     */
+   
     private static int detectarTurnoExtincion(List<EstadoTurno> estados, String nombreEspecie) {
         if (estados.isEmpty()) {
             return -1;

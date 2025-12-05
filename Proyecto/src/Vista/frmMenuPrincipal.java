@@ -487,7 +487,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
     private void configurarEstadoInicial() {
         // Deshabilitar todos los botones de control hasta que se cree un ecosistema
-        btnIniciarSimulacion.setEnabled(false);  // ⬅️ NUEVO
+        btnIniciarSimulacion.setEnabled(false);  
         btnPausar.setEnabled(false);
         btnReanudar.setEnabled(false);
         btnVerReporte.setEnabled(false);
@@ -680,15 +680,46 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
 
     private void mnuCerrarSesioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_mnuCerrarSesioMouseClicked
-        // TODO add your handling code here:
         if (simulacionActiva) {
-            pausarSimulacion();
-        }
+        pausarSimulacion();
+    }
+    
+    // Confirmar cierre de sesión
+    int respuesta = JOptionPane.showConfirmDialog(
+        this,
+        "¿Está seguro que desea cerrar sesión?\nSe limpiarán los datos de simulación actuales.",
+        "Confirmar Cierre de Sesión",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE
+    );
+    
+    if (respuesta == JOptionPane.YES_OPTION) {
 
-        var l = new frmLogin();
+        boolean limpiado = Datos.GestorArchivos.limpiarEstadosAlCerrarSesion();
+        
+        if (limpiado) {
+            System.out.println("Sesión cerrada y datos limpiados");
+        } else {
+            System.err.println("No se pudo limpiar el archivo de estados");
+        }
+        
+        // Cerrar sesión del usuario
+        Modelo.SesionUsuario.getInstance().cerrarSesion();
+        
+        // Mostrar mensaje de despedida
+        JOptionPane.showMessageDialog(
+            this,
+            "Sesión cerrada exitosamente.\nDatos de simulación limpiados.",
+            "Hasta pronto",
+            JOptionPane.INFORMATION_MESSAGE
+        );
+        
+        // Volver al login
+        frmLogin l = new frmLogin();
         l.setLocationRelativeTo(null);
         l.setVisible(true);
         this.dispose();
+    }
 
     }//GEN-LAST:event_mnuCerrarSesioMouseClicked
 
