@@ -34,11 +34,21 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     public frmMenuPrincipal() {
 
         initComponents();
+        
+        this.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+        @Override
+        public void windowClosing(java.awt.event.WindowEvent evt) {
+            salirr(); 
+        }
+        });
+    
+        // Centrar ventana
+        this.setLocationRelativeTo(null);
         // Cargar nombre del usuario directamente
         lblUsuario.setText(SesionUsuario.getInstance().getNombreActual());
         /*
         pintarMapa lo que hace es inicializar una matriz de ejemplo en el menu principal
-        Recuerde que el juego empieza y debe hacer un reset de escenario, de mapa para poner los iconos y para guardar el archivo txt
          */
         pintarMapa = new PintarMapa();
         pintarMapa.inicializarMatriz(pnlEcosistema);
@@ -443,7 +453,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         Map<String, String> ecosistemas = GestorArchivos.listarEcosistemas();
         String nombreArchivo = (String) ecosistemas.keySet().toArray()[index - 1];
 
-        System.out.println("📂 Cargando ecosistema: " + nombreArchivo);
+        System.out.println("Cargando ecosistema: " + nombreArchivo);
 
         // Cargar configuración
         ConfiguracionEscenario config = GestorArchivos.cargarEcosistema(nombreArchivo);
@@ -467,7 +477,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
 
             nuevoControlador.poblarEcosistema();
 
-            System.out.println("✅ Ecosistema cargado exitosamente (sin duplicar)");
+            System.out.println("Ecosistema cargado exitosamente (sin duplicar)");
 
             // Establecer controlador con false = NO es nuevo, NO actualizar lista
             setControlador(nuevoControlador, false);
@@ -637,7 +647,7 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
         if (simulacionActiva) {
             pausarSimulacion();
         }
-
+        
         int opcion = JOptionPane.showConfirmDialog(this,
                 "¿Desea reiniciar la simulación?\n"
                 + "Se perderán los datos actuales si no ha generado el reporte.",
@@ -657,24 +667,37 @@ public class frmMenuPrincipal extends javax.swing.JFrame {
     }
 
     private void salirr() {
-        // Pausar simulación si está activa
         if (simulacionActiva) {
             pausarSimulacion();
         }
-
-        int opcion = JOptionPane.showConfirmDialog(this,
-                "¿Está seguro que desea salir?",
-                "Confirmar Salida",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
-
-        if (opcion == JOptionPane.YES_OPTION) {
-            System.exit(0);
-        } else {
-            // Reanudar si estaba activa
-            if (controlador != null && !simulacionActiva) {
-                reanudarSimulacion();
+        
+        // Confirmar salida
+        int respuesta = JOptionPane.showConfirmDialog(
+        this,
+        "¿Está seguro que desea salir de la aplicación?\nSe limpiarán los datos de simulación actuales.",
+        "Confirmar Salida",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE
+        );
+        
+        if (respuesta == JOptionPane.YES_OPTION) {
+            boolean limpiado = Datos.GestorArchivos.limpiarEstadosAlCerrarSesion();
+            
+            if (limpiado) {
+                System.out.println("Aplicación cerrada y datos limpiados");
+            } else {
+                System.err.println("No se pudo limpiar el archivo de estados");
             }
+            
+            Modelo.SesionUsuario.getInstance().cerrarSesion();
+            
+            JOptionPane.showMessageDialog(
+            this,
+            "Aplicación cerrada exitosamente.\nDatos de simulación limpiados.",
+            "Hasta pronto",
+            JOptionPane.INFORMATION_MESSAGE
+            );
+            System.exit(0);
         }
     }
 
