@@ -5,3 +5,6 @@ Equilibrado_20251126_023502###Equilibrado - 26/11/2025 02:35 (P:15, D:12, TE:0, 
 Equilibrado_20251201_045614###Equilibrado - 01/12/2025 04:56 (P:15, D:12, TE:0, Turnos:20)###15|12|0|20|Equilibrado|ninguna
 Depredadores_Dominantes_20251201_045640###Depredadores Dominantes - 01/12/2025 04:56 (P:8, D:20, TE:5, Turnos:35)###8|20|5|35|Depredadores Dominantes|tercera_especie
 Presas_Dominantes_20251201_045658###Presas Dominantes - 01/12/2025 04:56 (P:25, D:5, TE:0, Turnos:23)###25|5|0|23|Presas Dominantes|mutacion
+Depredadores_Dominantes_20251206_125413###Depredadores Dominantes - 06/12/2025 12:54 (P:8, D:20, TE:5, Turnos:10)###8|20|5|10|Depredadores Dominantes|mutacion_tercera
+Presas_Dominantes_20251206_125431###Presas Dominantes - 06/12/2025 12:54 (P:25, D:5, TE:0, Turnos:10)###25|5|0|10|Presas Dominantes|mutacion
+Equilibrado_20251206_125439###Equilibrado - 06/12/2025 12:54 (P:15, D:12, TE:0, Turnos:10)###15|12|0|10|Equilibrado|ninguna
