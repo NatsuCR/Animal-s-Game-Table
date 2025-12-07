@@ -7,11 +7,7 @@ import datechooser.beans.DateChooserCombo;
 import javax.swing.JRadioButton;
 import java.util.Date;
 
-/**
- * Controlador para el registro de nuevos usuarios Maneja toda la lógica de
- * validación y registro
- */
-public class RegistrarUsuarios {
+public class RegistrarUsuariosControlador {
 
     /**
      * Registra un nuevo usuario con todos los datos proporcionados

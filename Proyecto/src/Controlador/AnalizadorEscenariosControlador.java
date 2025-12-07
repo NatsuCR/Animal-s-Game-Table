@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Controlador;
 
 import Modelo.*;
@@ -11,12 +8,8 @@ import java.util.*;
 /**
  * @author aleja
  */
-public class AnalizadorEscenarios {
+public class AnalizadorEscenariosControlador {
     
-    /**
-     * Analiza un escenario completo y calcula todas sus métricas
-     * MODIFICADO: Ahora usa leerEstadosTurnosPorEscenario para filtrar
-     */
    public static MetricasEscenario analizarEscenario(String nombreEscenario) {
        List<EstadoTurno> estados = GestorArchivos.leerUltimaEjecucionDeEscenario(nombreEscenario);
        

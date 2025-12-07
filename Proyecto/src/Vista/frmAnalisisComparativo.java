@@ -1,6 +1,6 @@
 package Vista;
 
-import Controlador.AnalizadorEscenarios;
+import Controlador.AnalizadorEscenariosControlador;
 import Modelo.MetricasEscenario;
 import org.jfree.chart.*;
 import org.jfree.chart.plot.CategoryPlot;
@@ -51,9 +51,9 @@ public class frmAnalisisComparativo extends javax.swing.JFrame {
 
         // Por ahora, analizamos el escenario actual
         // En producción, deberías tener 3 archivos diferentes o cargar datos guardados
-        metricasEquilibrado = AnalizadorEscenarios.analizarEscenario("Equilibrado");
-        metricasDepredadoresDominantes = AnalizadorEscenarios.analizarEscenario("Depredadores Dominantes");
-        metricasPresasDominantes = AnalizadorEscenarios.analizarEscenario("Presas Dominantes");
+        metricasEquilibrado = AnalizadorEscenariosControlador.analizarEscenario("Equilibrado");
+        metricasDepredadoresDominantes = AnalizadorEscenariosControlador.analizarEscenario("Depredadores Dominantes");
+        metricasPresasDominantes = AnalizadorEscenariosControlador.analizarEscenario("Presas Dominantes");
 
         if (metricasEquilibrado != null) {
             cargarDatos();
@@ -289,15 +289,15 @@ public class frmAnalisisComparativo extends javax.swing.JFrame {
         StringBuilder texto = new StringBuilder();
 
         // Conclusiones individuales
-        texto.append(AnalizadorEscenarios.generarConclusiones(metricasEquilibrado));
+        texto.append(AnalizadorEscenariosControlador.generarConclusiones(metricasEquilibrado));
         texto.append("\n\n");
-        texto.append(AnalizadorEscenarios.generarConclusiones(metricasDepredadoresDominantes));
+        texto.append(AnalizadorEscenariosControlador.generarConclusiones(metricasDepredadoresDominantes));
         texto.append("\n\n");
-        texto.append(AnalizadorEscenarios.generarConclusiones(metricasPresasDominantes));
+        texto.append(AnalizadorEscenariosControlador.generarConclusiones(metricasPresasDominantes));
         texto.append("\n\n");
 
         // Análisis transversal
-        texto.append(AnalizadorEscenarios.compararEstabilidad(
+        texto.append(AnalizadorEscenariosControlador.compararEstabilidad(
                 metricasEquilibrado,
                 metricasDepredadoresDominantes,
                 metricasPresasDominantes

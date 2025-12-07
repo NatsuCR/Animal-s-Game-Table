@@ -142,10 +142,6 @@ public class ReporteControlador {
         return stats;
     }
     
-    /**
-     * Formatea el texto de extinción para mostrar en TextField
-     * CORREGIDO: Ahora funciona correctamente con el método corregido
-     */
     public static String obtenerTextoExtincion(Reporte reporte) {
         List<String> extinciones = new ArrayList<>();
         

@@ -10,7 +10,7 @@ import Modelo.Usuario;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import Controlador.InciarSesion;
+import Controlador.InciarSesionControlador;
 
 /**
  *
@@ -21,11 +21,11 @@ public class frmLogin extends javax.swing.JFrame {
     /**
      * Creates new form Login
      */
-    private Controlador.InciarSesion sesion;
+    private Controlador.InciarSesionControlador sesion;
 
     public frmLogin() {
         initComponents();
-        sesion = new Controlador.InciarSesion();
+        sesion = new Controlador.InciarSesionControlador();
 
         this.setLocationRelativeTo(null);
         this.setResizable(false);

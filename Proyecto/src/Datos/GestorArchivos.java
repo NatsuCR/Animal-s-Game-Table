@@ -331,14 +331,6 @@ public class GestorArchivos {
         return listarEcosistemas().size();
     }
     
-    // ==================== MÉTODOS PARA ESTADOS DE TURNOS ====================
-    
-    /**
-     * Guarda el estado de un turno en el archivo
-     * NOTA: El EstadoTurno.toString() ahora incluye el nombre del escenario
-     * @param estado Estado del turno a guardar
-     * @return true si se guardó exitosamente
-     */
     public static boolean guardarEstadoTurno(EstadoTurno estado) {
         crearCarpetaSiNoExiste();
         crearArchivoSiNoExiste(ARCHIVO_ESTADOS);

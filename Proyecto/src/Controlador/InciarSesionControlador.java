@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Controlador;
 
 import Modelo.SesionUsuario;
@@ -13,13 +10,10 @@ import javax.swing.JTextField;
 
 import javax.swing.JFrame;
 
-/**
- *
- * @author jarav
- */
-public class InciarSesion {
 
-    /*Se hizo esta clase para que no se vea tanto codigo en frmLogin*/
+public class InciarSesionControlador {
+
+    /*Se hizo esta clase para como buenas practica y usar un poco de logica aca en lugar de frmLogin*/
     public void abrirMenuPrincipal(JFrame loginWindow) {
         JOptionPane.showMessageDialog(null,
                 "Menú principal en construcción "

@@ -192,14 +192,9 @@ public class GestorEcosistema {
         return sb.toString();
     }
     
-    /**
-     * Guarda el estado actual del ecosistema en el historial
-     * MODIFICADO: Ahora incluye el nombre del escenario
-     */
     public static void guardarEstadoActual(Ecosistema ecosistema) {
         int celdasVacias = contarCeldasVacias(ecosistema);
         
-        // CAMBIO CLAVE: Usar constructor con nombreEscenario
         EstadoTurno estado = new EstadoTurno(
             ecosistema.getTipoEscenario(),  // Nombre del escenario
             ecosistema.getTurnoActual(),

@@ -8,7 +8,6 @@ public class TerceraEspecie extends Animal {
     private int vecesAlimentadoUltimos2Turnos;
     private boolean pudoComerEsteTurno;
 
-    // Constructor vacío
     public TerceraEspecie() {
         super();
         this.tipo = "Carroñero";

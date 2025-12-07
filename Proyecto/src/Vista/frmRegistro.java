@@ -4,7 +4,7 @@
  */
 package Vista;
 
-import Controlador.RegistrarUsuarios;
+import Controlador.RegistrarUsuariosControlador;
 
 /**
  *
@@ -15,10 +15,10 @@ public class frmRegistro extends javax.swing.JDialog {
     /**
      * Creates new form frmRegistro
      */
-    private RegistrarUsuarios registro;
+    private RegistrarUsuariosControlador registro;
     public frmRegistro(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
-        registro = new RegistrarUsuarios();
+        registro = new RegistrarUsuariosControlador();
         initComponents();
         configurarVentana();
     }

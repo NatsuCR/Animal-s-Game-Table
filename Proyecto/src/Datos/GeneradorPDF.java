@@ -60,11 +60,11 @@ public class GeneradorPDF {
             
             documento.close();
             
-            System.out.println("✅ PDF generado: " + nombreArchivo);
+            System.out.println("PDF generado: " + nombreArchivo);
             return new File(nombreArchivo).getAbsolutePath();
             
         } catch (Exception e) {
-            System.err.println("❌ Error al generar PDF: " + e.getMessage());
+            System.err.println("Error al generar PDF: " + e.getMessage());
             e.printStackTrace();
             return null;
         }
@@ -108,7 +108,7 @@ public class GeneradorPDF {
         Font fuenteNormal = new Font(Font.FontFamily.HELVETICA, 12, Font.NORMAL, COLOR_TEXT);
         
         // Título de sección
-        Paragraph tituloSeccion = new Paragraph("📊 DATOS GENERALES", fuenteSeccion);
+        Paragraph tituloSeccion = new Paragraph("DATOS GENERALES", fuenteSeccion);
         tituloSeccion.setSpacingBefore(10);
         tituloSeccion.setSpacingAfter(10);
         documento.add(tituloSeccion);
@@ -185,7 +185,7 @@ public class GeneradorPDF {
         Font fuenteSeccion = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD, COLOR_HEADER);
         
         // Título de sección
-        Paragraph tituloSeccion = new Paragraph("📈 GRÁFICOS", fuenteSeccion);
+        Paragraph tituloSeccion = new Paragraph("GRÁFICOS", fuenteSeccion);
         tituloSeccion.setSpacingBefore(10);
         tituloSeccion.setSpacingAfter(10);
         documento.add(tituloSeccion);

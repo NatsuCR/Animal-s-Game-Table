@@ -18,7 +18,7 @@ import javax.activation.DataHandler;
  */
 public class EnviarEmail {
     
-    // ⚠️ CAMBIAR CON TUS DATOS REALES
+   
     private static final String SMTP_HOST = "smtp.gmail.com";
     private static final String EMAIL_EMISOR = "laprue5@gmail.com"; // ← CAMBIAR
     private static final String PASSWORD_EMISOR = "lhhzstxrshfalumv"; // ← CAMBIAR
@@ -35,7 +35,7 @@ public class EnviarEmail {
         }
         
         try {
-            System.out.println("📧 Intentando enviar email...");
+            System.out.println("Intentando enviar email...");
             System.out.println("   Emisor: " + EMAIL_EMISOR);
             System.out.println("   Receptor: " + emailReceptor);
             
@@ -60,7 +60,7 @@ public class EnviarEmail {
             // Debug (útil para ver qué está pasando)
             props.put("mail.debug", "true");
             
-            System.out.println("✅ Propiedades configuradas");
+            System.out.println(" Propiedades configuradas");
             
             // Crear sesión con autenticación
             Session session = Session.getInstance(props, new Authenticator() {
@@ -72,15 +72,15 @@ public class EnviarEmail {
             
             session.setDebug(true); // Ver logs de conexión
             
-            System.out.println("✅ Sesión creada");
+            System.out.println(" Sesión creada");
             
             // Crear mensaje
             Message mensaje = new MimeMessage(session);
             mensaje.setFrom(new InternetAddress(EMAIL_EMISOR));
             mensaje.setRecipients(Message.RecipientType.TO, InternetAddress.parse(emailReceptor));
-            mensaje.setSubject("📊 Reporte de Simulación - " + reporte.getNombreEscenario());
+            mensaje.setSubject("Reporte de Simulación - " + reporte.getNombreEscenario());
             
-            System.out.println("✅ Mensaje configurado");
+            System.out.println(" Mensaje configurado");
             
             // Cuerpo del mensaje
             MimeBodyPart cuerpoMensaje = new MimeBodyPart();
@@ -91,7 +91,7 @@ public class EnviarEmail {
             File archivoPDF = new File(rutaPDF);
             
             if (!archivoPDF.exists()) {
-                System.err.println("❌ El archivo PDF no existe: " + rutaPDF);
+                System.err.println("El archivo PDF no existe: " + rutaPDF);
                 return false;
             }
             
@@ -102,7 +102,7 @@ public class EnviarEmail {
             adjunto.setDataHandler(new DataHandler(dataSource));
             adjunto.setFileName(archivoPDF.getName());
             
-            System.out.println("✅ PDF adjuntado");
+            System.out.println("PDF adjuntado");
             
             // Crear multipart
             Multipart multipart = new MimeMultipart();
@@ -111,16 +111,16 @@ public class EnviarEmail {
             
             mensaje.setContent(multipart);
             
-            System.out.println("📤 Enviando email...");
+            System.out.println("Enviando email...");
             
             // Enviar
             Transport.send(mensaje);
             
-            System.out.println("✅ Email enviado exitosamente a: " + emailReceptor);
+            System.out.println(" Email enviado exitosamente a: " + emailReceptor);
             return true;
             
         } catch (AuthenticationFailedException e) {
-            System.err.println("❌ ERROR DE AUTENTICACIÓN:");
+            System.err.println(" ERROR DE AUTENTICACIÓN:");
             System.err.println("   - Verifica que EMAIL_EMISOR sea correcto");
             System.err.println("   - Verifica que PASSWORD_EMISOR sea el App Password (no la contraseña normal)");
             System.err.println("   - Asegúrate de tener verificación en 2 pasos activada");
@@ -128,7 +128,7 @@ public class EnviarEmail {
             return false;
             
         } catch (MessagingException e) {
-            System.err.println("❌ ERROR DE CONEXIÓN:");
+            System.err.println(" ERROR DE CONEXIÓN:");
             System.err.println("   - Verifica tu conexión a internet");
             System.err.println("   - Verifica que tu firewall/antivirus no bloquee Java");
             System.err.println("   - Intenta desactivar temporalmente el antivirus");
@@ -136,7 +136,7 @@ public class EnviarEmail {
             return false;
             
         } catch (Exception e) {
-            System.err.println("❌ Error al enviar email: " + e.getMessage());
+            System.err.println(" Error al enviar email: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
